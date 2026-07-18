@@ -2,7 +2,7 @@ import { PropsWithClassName } from "@/shared/types";
 import { BodySm, BodyXs } from "../../atoms/Typography";
 import { Button } from "../../ui/button";
 import { cn } from "@/lib/utils";
-import Product from "../../Product";
+// import Product from "../../Product";
 
 export default function PopularProducts({ className }: PropsWithClassName) {
   return (
@@ -14,9 +14,9 @@ export default function PopularProducts({ className }: PropsWithClassName) {
         </Button>
       </header>
       <div className="flex gap-3 overflow-x-auto no-scrollbar">
-        {[1, 2, 3, 4].map((i) => (
+        {/* {[1, 2, 3, 4].map((i) => (
           <Product key={i} />
-        ))}
+        ))} */}
       </div>
     </div>
   );

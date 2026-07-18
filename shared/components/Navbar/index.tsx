@@ -12,7 +12,7 @@ import {
   selectToggleSearchMenuOpen,
   useNavbarStore,
 } from "@/shared/stores/navbarStore";
-import { MenuIcon, Search, ShoppingCart, User } from "lucide-react";
+import { MenuIcon, Search, ShoppingCart } from "lucide-react";
 import Link from "next/link";
 import { useEffect } from "react";
 import Logo from "../atoms/Logo";

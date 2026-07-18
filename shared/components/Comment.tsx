@@ -10,7 +10,7 @@ import { Ampersands } from "lucide-react";
 export default function Comment() {
   return (
     <div className="min-w-64.5">
-      <header className="flex justify-between">
+      <header className="flex justify-between items-center">
         <div className="flex gap-2">
           <Avatar className="size-12">
             <AvatarImage src="/sample2.png" className="rounded-md" />

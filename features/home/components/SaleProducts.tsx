@@ -1,7 +1,7 @@
 "use client";
 
 import { H5 } from "@/shared/components/atoms/Typography";
-import Product from "@/shared/components/Product";
+// import Product from "@/shared/components/Product";
 import ScrollXAreaWithBtns from "@/shared/components/ScrollXAreaWithBtns";
 import { PropsWithClassName } from "@/shared/types";
 import { BadgePercent } from "lucide-react";
@@ -14,9 +14,9 @@ export default function SaleProducts({ className }: PropsWithClassName) {
         <span>محصولات تخفیف‌دار</span>
       </H5>
     }>
-      {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
+      {/* {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
         <Product key={i} />
-      ))}
+      ))} */}
     </ScrollXAreaWithBtns>
   );
 }
