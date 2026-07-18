@@ -10,7 +10,7 @@ import SocialMedia from "./SocialMedia";
 
 export default function Footer() {
   return (
-    <footer className="bg-foreground col-flex px-default py-5 text-neutral-3">
+    <footer className="bg-foreground col-flex px-default py-5 text-neutral-3" >
       <div className="col-flex gap-3">
         <Logo />
 

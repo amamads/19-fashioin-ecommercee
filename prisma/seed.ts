@@ -4,18 +4,20 @@ import seedSettings from "./seed/settings";
 import seedAttributes from "./seed/attributes";
 import seedBanners from "./seed/banners";
 import seedColors from "./seed/colors";
-import seedProducts from "./seed/products";
+// import seedProduct from "./seed/product";
 import deleteSeeds from "./seed/deleteSeeds";
+import seedProducts from "./seed/products";
 
 async function main() {
   await deleteSeeds();
-  
+
   await seedSettings();
   await seedCategories();
   await seedColors();
   await seedAttributes();
   await seedBanners();
   await seedProducts();
+  // await seedProducts();
 }
 main()
   .catch(console.error)
