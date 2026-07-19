@@ -1,5 +1,6 @@
 import db from "@/db";
 import { Size } from "@/generated/prisma/client";
+import { generateNumbers } from "@/lib/utils";
 
 const product = {
   name: "لباس میدی دکلته الی",
@@ -88,6 +89,12 @@ export default async function seedProduct() {
 
       images: {
         create: images,
+      },
+
+      reviews:{
+        create:generateNumbers(10).map((a)=>{
+          
+        })
       },
 
       features: {

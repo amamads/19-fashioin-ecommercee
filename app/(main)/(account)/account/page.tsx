@@ -1,4 +1,4 @@
-import getAuth from "@/shared/services/getAuth";
+import getAuth from "@/shared/services/auth.service";
 
 export default async function AccountPage() {
     const {user} = await getAuth();

@@ -7,6 +7,7 @@ import seedColors from "./seed/colors";
 // import seedProduct from "./seed/product";
 import deleteSeeds from "./seed/deleteSeeds";
 import seedProducts from "./seed/products";
+import { seedUser } from "./seed/users";
 
 async function main() {
   await deleteSeeds();
@@ -18,6 +19,7 @@ async function main() {
   await seedBanners();
   await seedProducts();
   // await seedProducts();
+  await seedUser();
 }
 main()
   .catch(console.error)

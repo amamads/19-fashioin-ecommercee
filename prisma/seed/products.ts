@@ -2,6 +2,60 @@ import db from "@/db";
 import { Size } from "@/generated/prisma/enums";
 import { faSlugify } from "@/lib/utils";
 
+
+const reviews = [
+    {
+        comment: "کیفیت پارچه‌اش عالی بود، دقیقاً شبیه عکسش بود.",
+        rating: 5,
+        userEmail: "amir.1rpm@gmail.com",
+    },
+    {
+        comment: "سایزبندی‌اش کاملاً استاندارد بود. ممنون از ارسال سریعتون.",
+        rating: 4,
+        userEmail: "amir.1rpm@gmail.com",
+    },
+    {
+        comment: "تن‌خور بسیار شیک و جذابی داره، برای مجالس واقعاً عالیه.",
+        rating: 5,
+        userEmail: "amir.1rpm@gmail.com",
+    },
+    {
+        comment: "جنس پارچه‌اش خوبه و اصلاً چروک نمیشه، فقط کمی دیر به دستم رسید.",
+        rating: 4,
+        userEmail: "amir.1rpm@gmail.com",
+    },
+    {
+        comment: "دوخت تمیزی داره ولی کاش تنوع رنگ‌بندی‌اش بیشتر بود.",
+        rating: 3,
+        userEmail: "amir.1rpm@gmail.com",
+    },
+    {
+        comment: "نسبت به قیمتی که داره ارزش خریدش فوق‌العاده بالاست. پیشنهادش می‌کنم.",
+        rating: 5,
+        userEmail: "amir.1rpm@gmail.com",
+    },
+    {
+        comment: "رنگ پارچه دقیقاً همون چیزی بود که تو سایت دیدم، خیلی راضیم.",
+        rating: 5,
+        userEmail: "amir.1rpm@gmail.com",
+    },
+    {
+        comment: "طراحی مدرن و کلاسیک رو با هم داره، پارچه‌اش هم لطیف و باکیفیته.",
+        rating: 4,
+        userEmail: "amir.1rpm@gmail.com",
+    },
+    {
+        comment: "ای کاش راهنمای سایز رو دقیق‌تر می‌زدید، برام یکم تو قسمت کمر گشاد بود ولی در کل قشنگه.",
+        rating: 3,
+        userEmail: "amir.1rpm@gmail.com",
+    },
+    {
+        comment: "بسته‌بندی خیلی شیک و مرتبی داشت، از خریدم کاملاً راضیم و باز هم سفارش میدم.",
+        rating: 5,
+        userEmail: "amir.1rpm@gmail.com",
+    },
+];
+
 const productsToSeed = [
     {
         name: "لباس میدی دکلته الی",
@@ -293,7 +347,8 @@ const productsToSeed = [
             { hex: "#A58080", size: Size.L, stock: 12 },
         ]
     }
-];
+].map(({ ...product }) => ({ ...product, reviews }))
+
 
 export default async function seedProducts() {
     // ۱. مپ کردن تمام رنگ‌های موجود دیتابیس برای دسترسی سریع بر اساس HEX
@@ -362,26 +417,6 @@ export default async function seedProducts() {
         // درج یکجای تصاویر در دیتابیس
         await db.productImage.createMany({ data: imagesData });
 
-        // -------------------------------------------------------------
-        // await db.productImage.deleteMany({ where: { productId: product.id } });
-
-        // const imagesData = Array.from({ length: 4 }, (_, i) => ({
-        //     url: `/products/${p.imagePrefix}-${i + 1}.png`,
-        //     alt: `${p.name} - نمای شماره ${i + 1}`,
-        //     order: i + 1,
-        //     productId: product.id,
-        // }));
-        // await db.productImage.createMany({ data: imagesData });
-
-        // // ۴. درج ویژگی‌های ثابت (ProductFeature)
-        // await db.productFeature.deleteMany({ where: { productId: product.id } });
-        // await db.productFeature.createMany({
-        //     data: [
-        //         { title: "کیفیت دوخت", value: "تضمین شده با دوخت صنعتی مزونی", productId: product.id },
-        //         { title: "تعویض سایز", value: "امکان تعویض سایز تا ۴۸ ساعت پس از تحویل", productId: product.id }
-        //     ]
-        // });
-
         // ۵. اتصال مشخصات فیلترها (ProductAttribute)
         for (const valText of p.attrValues) {
             const valueId = attrValueMap.get(valText);
@@ -395,6 +430,19 @@ export default async function seedProducts() {
                 });
             }
         }
+        // نظرات
+        // for (const review of p.reviews) {
+        //     const valueId = attrValueMap.get(re);
+        //     if (valueId) {
+        //         await db.productAttribute.upsert({
+        //             where: {
+        //                 productId_attributeValueId: { productId: product.id, attributeValueId: valueId }
+        //             },
+        //             update: {},
+        //             create: { productId: product.id, attributeValueId: valueId }
+        //         });
+        //     }
+        // }
 
         // ۶. درج تنوع سایز و رنگ (ProductVariant)
         for (const variant of p.variants) {

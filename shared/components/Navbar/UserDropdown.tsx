@@ -1,6 +1,9 @@
 "use client";
 
+import paths from "@/shared/paths";
 import { LogIn, User } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { BodyXs } from "../atoms/Typography";
 import { Button } from "../ui/button";
 import {
   DropdownMenu,
@@ -8,9 +11,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "../ui/dropdown-menu";
-import { BodyXs } from "../atoms/Typography";
-import { useRouter } from "next/navigation";
-import paths from "@/shared/paths";
 
 export default function UserDropdown() {
   const router = useRouter();
@@ -36,6 +36,9 @@ export default function UserDropdown() {
           <LogIn className="text-muted-foreground" />
           <BodyXs>ورود / ثبت نام</BodyXs>
         </DropdownMenuItem>
+        {/* <DropdownMenuItem className="px-1 py-2" onSelect={seedUser}>
+          افزودن ۱۱ کاربر
+        </DropdownMenuItem> */}
       </DropdownMenuContent>
     </DropdownMenu>
   );

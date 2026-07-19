@@ -7,4 +7,7 @@ export default async function deleteSeeds() {
   await db.banner.deleteMany();
   await db.color.deleteMany();
   await db.product.deleteMany();
+  await db.user.deleteMany();
+  await db.account.deleteMany();
+  await db.session.deleteMany();
 }

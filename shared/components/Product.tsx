@@ -8,6 +8,7 @@ import { ProductWithRelations } from "@/db/queries/product.query";
 import Link from "next/link";
 import { FaHeart, FaRegHeart } from "react-icons/fa";
 import ColoredSquare from "../ColoredSquare";
+import fetchColorsByVariants from "../services/color.service";
 
 export default async function Product({
   className,
@@ -16,8 +17,7 @@ export default async function Product({
   const { name, slug, price, comparePrice, isPublished, images, variants } =
     product;
 
-  const colorIds = Array.from(new Set(variants.map((v) => v.colorId)));
-  const colors = await fetchColorsByIds(colorIds);
+  const colors = await fetchColorsByVariants(variants);
 
   const mainImage = images.find((img) => img.order === 1);
   return (
