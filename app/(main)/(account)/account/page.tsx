@@ -1,8 +1,8 @@
-import getAuth from "@/shared/services/auth.service";
+'use client'
 
-export default async function AccountPage() {
-    const {user} = await getAuth();
-    console.log(user);
+export default function AccountPage() {
+    // const {user} = await getAuth();
+    // console.log(user);
     return (
         <div>
             - userbox and tabs

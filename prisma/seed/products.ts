@@ -1,62 +1,64 @@
 import db from "@/db";
+import { fetchUsersIds } from "@/db/queries/user.query";
 import { Size } from "@/generated/prisma/enums";
 import { faSlugify } from "@/lib/utils";
 
 
-const reviews = [
-    {
-        comment: "کیفیت پارچه‌اش عالی بود، دقیقاً شبیه عکسش بود.",
-        rating: 5,
-        userEmail: "amir.1rpm@gmail.com",
-    },
-    {
-        comment: "سایزبندی‌اش کاملاً استاندارد بود. ممنون از ارسال سریعتون.",
-        rating: 4,
-        userEmail: "amir.1rpm@gmail.com",
-    },
-    {
-        comment: "تن‌خور بسیار شیک و جذابی داره، برای مجالس واقعاً عالیه.",
-        rating: 5,
-        userEmail: "amir.1rpm@gmail.com",
-    },
-    {
-        comment: "جنس پارچه‌اش خوبه و اصلاً چروک نمیشه، فقط کمی دیر به دستم رسید.",
-        rating: 4,
-        userEmail: "amir.1rpm@gmail.com",
-    },
-    {
-        comment: "دوخت تمیزی داره ولی کاش تنوع رنگ‌بندی‌اش بیشتر بود.",
-        rating: 3,
-        userEmail: "amir.1rpm@gmail.com",
-    },
-    {
-        comment: "نسبت به قیمتی که داره ارزش خریدش فوق‌العاده بالاست. پیشنهادش می‌کنم.",
-        rating: 5,
-        userEmail: "amir.1rpm@gmail.com",
-    },
-    {
-        comment: "رنگ پارچه دقیقاً همون چیزی بود که تو سایت دیدم، خیلی راضیم.",
-        rating: 5,
-        userEmail: "amir.1rpm@gmail.com",
-    },
-    {
-        comment: "طراحی مدرن و کلاسیک رو با هم داره، پارچه‌اش هم لطیف و باکیفیته.",
-        rating: 4,
-        userEmail: "amir.1rpm@gmail.com",
-    },
-    {
-        comment: "ای کاش راهنمای سایز رو دقیق‌تر می‌زدید، برام یکم تو قسمت کمر گشاد بود ولی در کل قشنگه.",
-        rating: 3,
-        userEmail: "amir.1rpm@gmail.com",
-    },
-    {
-        comment: "بسته‌بندی خیلی شیک و مرتبی داشت، از خریدم کاملاً راضیم و باز هم سفارش میدم.",
-        rating: 5,
-        userEmail: "amir.1rpm@gmail.com",
-    },
-];
 
-const productsToSeed = [
+const _reviews = [
+    {
+        "title": "کیفیت عالی و مطابق عکس",
+        "comment": "کیفیت پارچه‌اش عالی بود، دقیقاً شبیه عکسش بود.",
+        "rating": 5
+    },
+    {
+        "title": "سایز استاندارد و ارسال سریع",
+        "comment": "سایزبندی‌اش کاملاً استاندارد بود. ممنون از ارسال سریعتون.",
+        "rating": 4
+    },
+    {
+        "title": "تن‌خور شیک و مجلسی",
+        "comment": "تن‌خور بسیار شیک و جذابی داره، برای مجالس واقعاً عالیه.",
+        "rating": 5
+    },
+    {
+        "title": "جنس خوب با ارسال کند",
+        "comment": "جنس پارچه‌اش خوبه و اصلاً چروک نمیشه، فقط کمی دیر به دستم رسید.",
+        "rating": 4
+    },
+    {
+        "title": "دوخت تمیز اما کم‌تنوع",
+        "comment": "دوخت تمیزی داره ولی کاش تنوع رنگ‌بندی‌اش بیشتر بود.",
+        "rating": 3
+    },
+    {
+        "title": "ارزش خرید فوق‌العاده بالا",
+        "comment": "نسبت به قیمتی که داره ارزش خریدش فوق‌العاده بالاست. پیشنهادش می‌کنم.",
+        "rating": 5
+    },
+    {
+        "title": "رنگ دقیق و رضایت‌بخش",
+        "comment": "رنگ پارچه دقیقاً همون چیزی بود که تو سایت دیدم، خیلی راضیم.",
+        "rating": 5
+    },
+    {
+        "title": "طراحی مدرن و پارچه لطیف",
+        "comment": "طراحی مدرن و کلاسیک رو با هم داره، پارچه‌اش هم لطیف و باکیفیته.",
+        "rating": 4
+    },
+    {
+        "title": "کمی گشاد ولی قشنگ",
+        "comment": "ای کاش راهنمای سایز رو دقیق‌تر می‌زدید، برام یکم تو قسمت کمر گشاد بود ولی در کل قشنگه.",
+        "rating": 3
+    },
+    {
+        "title": "بسته‌بندی شیک و عالی",
+        "comment": "بسته‌بندی خیلی شیک و مرتبی داشت، از خریدم کاملاً راضیم و باز هم سفارش میدم.",
+        "rating": 5
+    }
+]
+
+const _productsToSeed = [
     {
         name: "لباس میدی دکلته الی",
         categorySlug: `${faSlugify("پیراهن کوتاه")}-${faSlugify("مجلسی")}`,
@@ -347,10 +349,19 @@ const productsToSeed = [
             { hex: "#A58080", size: Size.L, stock: 12 },
         ]
     }
-].map(({ ...product }) => ({ ...product, reviews }))
+]
 
 
 export default async function seedProducts() {
+    const usersIds = await fetchUsersIds();
+    const reviews = _reviews.map((review, i) => (
+        usersIds[i] ?
+            { ...review, userId: usersIds[i].id } : {
+                ...review, userId: usersIds[1].id
+
+            }));
+    const productsToSeed = _productsToSeed.map(({ ...product }) => ({ ...product, reviews }))
+
     // ۱. مپ کردن تمام رنگ‌های موجود دیتابیس برای دسترسی سریع بر اساس HEX
     const existingColors = await db.color.findMany();
     const colorMap = new Map(existingColors.map(c => [c.hex.toUpperCase(), c.id]));
@@ -431,17 +442,64 @@ export default async function seedProducts() {
             }
         }
         // نظرات
-        // for (const review of p.reviews) {
-        //     const valueId = attrValueMap.get(re);
-        //     if (valueId) {
-        //         await db.productAttribute.upsert({
-        //             where: {
-        //                 productId_attributeValueId: { productId: product.id, attributeValueId: valueId }
-        //             },
-        //             update: {},
-        //             create: { productId: product.id, attributeValueId: valueId }
+
+        // await db.review.deleteMany({ where: { productId: product.id } });
+
+        // if (usersIds.length > 0) {
+        //     // ۱. شافل کردن کاربران برای اینکه هر بار نظرات به افراد متفاوتی برسد
+        //     const shuffledUsers = [...usersIds].sort(() => Math.random() - 0.5);
+
+        //     // ۲. شافل کردن لیست کامنت‌های خام
+        //     const shuffledRawReviews = [..._reviews].sort(() => Math.random() - 0.5);
+
+        //     // ۳. ترکیب کاربر و کامنت به تعداد محدود (مثلاً بین ۲ تا ۵ کامنت برای هر محصول)
+        //     // تعداد کامنت‌ها نباید از تعداد کل کاربران موجود بیشتر شود تا خطا ندهد
+        //     const maxCommentsCount = Math.min(shuffledUsers.length, Math.floor(Math.random() * 4) + 2);
+
+        //     const reviewsData = [];
+
+        //     for (let i = 0; i < maxCommentsCount; i++) {
+        //         const user = shuffledUsers[i];
+        //         const rawReview = shuffledRawReviews[i % shuffledRawReviews.length]; // استفاده از % برای جلوگیری از خارج شدن از طول آرایه کامنت‌ها
+
+        //         reviewsData.push({
+        //             rating: rawReview.rating,
+        //             title: rawReview.title,
+        //             body: rawReview.comment,
+        //             productId: product.id,
+        //             userId: user.id,
         //         });
         //     }
+
+        //     // ۴. درج بدون دردسر در دیتابیس
+        //     if (reviewsData.length > 0) {
+        //         await db.review.createMany({ data: reviewsData });
+        //     }
+        // } else {
+        //     console.warn(`⚠️ هیچ کاربری برای ثبت نظر در دیتابیس یافت نشد.`);
+        // }
+
+        await db.review.deleteMany({ where: { productId: product.id } });
+        const reviewsData = p.reviews.map(review => ({
+            rating: review.rating,
+            userId: review.userId,
+            body: review.comment,
+            productId: product.id,
+            title: review.title
+        }));
+
+        await db.review.createMany({ data: reviewsData });
+
+        // for (const review of p.reviews) {
+        //     await db.review.create({
+        //         data: {
+        //             rating: review.rating,
+        //             userId: review.userId,
+        //             body: review.comment,
+        //             productId: product.id,
+        //             title: review.title
+        //         }
+        //     })
         // }
 
         // ۶. درج تنوع سایز و رنگ (ProductVariant)

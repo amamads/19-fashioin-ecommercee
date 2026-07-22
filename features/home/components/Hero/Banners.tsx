@@ -34,12 +34,7 @@ export default function Banners({ className }: PropsWithClassName) {
           key={title}
           className="size-37.5 shrink-0  relative rounded-md overflow-hidden"
         >
-          <Image
-            alt={title}
-            src={imageUrl}
-            className="object-cover"
-            fill
-          />
+          <Image alt={title} src={imageUrl} className="object-cover" fill />
         </div>
       ))}
     </div>

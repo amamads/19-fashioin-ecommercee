@@ -6,7 +6,5 @@ export default function LayoutContainer({
   children,
   className,
 }: PropsWithChildren & PropsWithClassName) {
-  return (
-    <div className={cn(className, "px-default")}>{children}</div>
-  );
+  return <div className={cn(className, "px-default")}>{children}</div>;
 }

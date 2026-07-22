@@ -31,7 +31,7 @@ export async function loginAction(
     const { email, password } = data;
 
     try {
-        await signIn.email({email,password})
+        await signIn.email({ email, password })
         // const response = await auth.api.signInEmail({
         //     body: { email, password },
         //     asResponse: true,

@@ -3,7 +3,6 @@ import MainProvider from "@/providers";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import { google } from "better-auth";
 
 export const vazir = localFont({
   src: [
@@ -53,6 +52,7 @@ export default function RootLayout({
     >
       {/* <body className="min-h-full max-w-360 min-w-97.5 mx-auto"> */}
       <body className="min-h-full max-w-97.5 mx-auto">
+      
         <MainProvider>{children}</MainProvider>
       </body>
     </html>

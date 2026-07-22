@@ -28,8 +28,6 @@ export default async function Product({
           alt={mainImage?.alt as string}
           className="min-w-41.75 object-cover"
           fill
-          // width={167}
-          // height={239}
         />
         <button className="absolute top-3 right-3">
           {isPublished ? (

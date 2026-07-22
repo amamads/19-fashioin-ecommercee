@@ -1,14 +1,12 @@
-import { ProductWithRelations } from "@/db/queries/product.query";
-import { averageNums, cn } from "@/lib/utils";
-import { Button } from "@/shared/components/ui/button";
-import { PropsWithClassName } from "@/shared/types";
-import { ShoppingCart } from "lucide-react";
-import ProductHeader from "./ProductHeader";
-import ProductSpecsAndPrice from "./ProductSpecsAndPrice";
-import ProductTabs from "./ProductTabs";
-import VariantSelectors from "./VariantSelectors";
+import { averageNums, cn } from '@/lib/utils';
+import { PropsWithClassName } from '@/shared/types';
+import { CommentWithUser, ProductWithRelations } from '@/shared/types/db';
+import AddToCartForm from './AddToCartForm';
+import ProductHeader from './ProductHeader';
+import ProductSpecsAndPrice from './ProductSpecsAndPrice';
+import ProductTabs from './ProductTabs';
 
-export default function ProductInfo({
+export default async function ProductInfo({
   className,
   product,
 }: PropsWithClassName & { product: ProductWithRelations }) {
@@ -26,7 +24,7 @@ export default function ProductInfo({
   const rating = averageNums(reviews.map(({ rating }) => rating));
 
   return (
-    <div className={cn("col-flex gap-4", className)}>
+    <div className={cn('col-flex gap-4', className)}>
       <ProductHeader
         name={name}
         commentsCount={reviews.length}
@@ -38,14 +36,8 @@ export default function ProductInfo({
         features={features}
         shortDescription={shortDescription}
       />
-      <VariantSelectors variants={variants} />
-
-      <Button className="">
-        <ShoppingCart className="size-5" />
-        <span>افزودن به سبد خرید</span>
-      </Button>
-      
-      <ProductTabs description={description} />
+      <AddToCartForm variants={variants} />
+      <ProductTabs description={description} comments={reviews} />
     </div>
   );
 }

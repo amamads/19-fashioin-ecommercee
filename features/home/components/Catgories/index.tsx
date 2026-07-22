@@ -85,15 +85,13 @@ export default function Categories({ className }: PropsWithClassName) {
                     variant="outline"
                     className="relative border-background/40 border-2 text-inherit"
                   >
-                    <span className="z-10 font-light ">
-                      {badge}
-                    </span>
+                    <span className="z-10 font-light ">{badge}</span>
                     <div className="absolute rounded-md inset-0 bg-background/20 backdrop-blur-lg" />
                   </Badge>
                 ))}
               </div>
             </div>
-            <div className="absolute inset-0 top-2/5 bg-linear-to-b to-foreground/50"/>
+            <div className="absolute inset-0 top-2/5 bg-linear-to-b to-foreground/50" />
           </div>
         ))}
         {/* {categories.map((category) => (

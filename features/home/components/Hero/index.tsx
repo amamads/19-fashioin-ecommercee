@@ -8,6 +8,7 @@ import { ArrowLeft } from "lucide-react";
 import paths from "@/shared/paths";
 import Link from "next/link";
 
+
 export default function Hero({ className }: PropsWithClassName) {
   return (
     <div>
@@ -27,6 +28,7 @@ export default function Hero({ className }: PropsWithClassName) {
           <ArrowLeft />
         </Link>
       </Button>
+
 
       <Banners className="mt-8" />
     </div>

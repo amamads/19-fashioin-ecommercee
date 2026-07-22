@@ -1,6 +1,5 @@
 'use server'
 
-import db from "@/db";
 import { auth } from "@/lib/auth";
 
 const users = [
@@ -62,12 +61,7 @@ const users = [
 ];
 
 export async function seedUser() {
-    console.log("🧹 Cleaning up old auth data...");
 
-    await db.session.deleteMany();
-    await db.account.deleteMany();
-    await db.review.deleteMany();
-    await db.user.deleteMany();
 
     for (const user of users) {
 

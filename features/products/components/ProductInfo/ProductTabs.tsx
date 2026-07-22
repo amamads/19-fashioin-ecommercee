@@ -1,11 +1,19 @@
 import Comments from "@/features/home/components/Comments";
+import CommentsList from "@/shared/components/CommentsList";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/shared/components/ui/accordion";
-export default function ProductTabs({description}:{description:string}) {
+import { CommentWithUser } from "@/shared/types/db";
+export default function ProductTabs({
+  description,
+  comments,
+}: {
+  description: string;
+  comments: CommentWithUser[];
+}) {
   return (
     <Accordion type="single" collapsible className="w-full">
       <AccordionItem value="description">
@@ -15,7 +23,7 @@ export default function ProductTabs({description}:{description:string}) {
       <AccordionItem value="comments">
         <AccordionTrigger>نظرات مشتریان</AccordionTrigger>
         <AccordionContent>
-          <Comments />
+          <CommentsList fetchedComments={comments} />
         </AccordionContent>
       </AccordionItem>
     </Accordion>
