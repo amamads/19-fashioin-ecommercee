@@ -10,7 +10,7 @@ import { redirect } from "next/navigation";
 type RegisterFormState = ToFormState<RegisterSchemaType>;
 
 export async function registerAction(
-    formState: RegisterFormState,
+    _: RegisterFormState,
     formData: FormData,
 ): Promise<RegisterFormState> {
     const rawFields = Object.fromEntries(formData);

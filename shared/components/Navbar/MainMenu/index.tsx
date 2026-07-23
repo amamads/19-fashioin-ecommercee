@@ -1,37 +1,37 @@
-"use client";
+'use client';
 
-import paths from "@/shared/paths";
+import paths from '@/shared/paths';
 import {
   selectCategoriesMenuOpen,
   selectCloseMenus,
   selectMainMenuOpen,
   selectToggleCategoriesMenuOpen,
   useNavbarStore,
-} from "@/shared/stores/navbarStore";
-import { ChevronLeft } from "lucide-react";
-import { useRouter } from "next/navigation";
-import React, { useEffect } from "react";
-import { BodyXs } from "../../atoms/Typography";
-import { Button } from "../../ui/button";
-import { Separator } from "../../ui/separator";
-import CollapsibleMenu from "../CollapsibleMenu";
-import CategoryMenu from "./CategoryMenu";
+} from '@/shared/stores/navbar.store';
+import { ChevronLeft } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import React, { useEffect } from 'react';
+import { BodyXs } from '../../atoms/Typography';
+import { Button } from '../../ui/button';
+import { Separator } from '../../ui/separator';
+import CollapsibleMenu from '../CollapsibleMenu';
+import CategoryMenu from './CategoryMenu';
 
 const items = [
   {
-    title: "صفحه اصلی",
+    title: 'صفحه اصلی',
     href: paths.home,
   },
   {
-    title: "دسته بندی ها",
+    title: 'دسته بندی ها',
     href: paths.store.products,
   },
   {
-    title: "تخفیف دار ها",
+    title: 'تخفیف دار ها',
     href: paths.store.products,
   },
   {
-    title: "درباره ما",
+    title: 'درباره ما',
     href: paths.info.about,
   },
 ];

@@ -1,11 +1,12 @@
 'use client';
 
-import { ProductWithRelations } from '@/shared/types/db';
-import ColorCheckbox from '../../atoms/ColorCheckbox';
-import { SizeCheckbox } from '../../atoms/SizeCheckbox';
 import { Button } from '@/shared/components/ui/button';
+import { ProductWithRelations } from '@/shared/types/db';
+import ColorSquare from '../atoms/ColorSquare';
+import { SizeSquare } from '../atoms/SizeSquare';
+import { cn } from '@/lib/utils';
 
-export default function SizesRadioGroup({
+export default function VariantSelector({
   variants,
   onChange,
   selectedVariantId,
@@ -16,11 +17,9 @@ export default function SizesRadioGroup({
 }) {
   return (
     <div className="space-y-1.5">
-      {/* <BodyXs>سایز بندی:</BodyXs> */}
-      <div className="flex gap-2">
+      <div className="grid grid-cols-3 gap-2">
         {variants.map(({ size, id, color: { hex } }) => {
           const checked = selectedVariantId === id;
-          console.log(selectedVariantId);
           return (
             <Button
               variant="outline"
@@ -28,10 +27,13 @@ export default function SizesRadioGroup({
               type="button"
               onClick={() => onChange(id)}
               key={id}
-              className="flex items-center gap-2"
+              className={cn(
+                'flex items-center gap-2 z-10',
+                checked && 'border-3 bg-success-shade-1/10',
+              )}
             >
-              <SizeCheckbox size={size} checked={checked} />
-              <ColorCheckbox hex={hex} checked={checked} />
+              <ColorSquare hex={hex} checked={checked} />
+              <SizeSquare size={size} checked={checked} />
             </Button>
           );
         })}

@@ -1,69 +1,77 @@
 'use client';
+import { BodySm } from '@/shared/components/atoms/Typography';
 import { Button } from '@/shared/components/ui/button';
-import { FieldError } from '@/shared/components/ui/field';
 import {
-  cartItemSchema,
-  CartItemSchemaType,
-} from '@/shared/schemas/cartItem.schema';
+  selectAddToCart,
+  selectDecrease,
+  useCartStore,
+} from '@/shared/stores/cart.store';
 import { ProductWithRelations } from '@/shared/types/db';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { ShoppingCart } from 'lucide-react';
-import { Controller, useForm } from 'react-hook-form';
-import SizesRadioGroup from './SizesRadioGroup';
+import { Minus, PlusIcon, ShoppingCart, Trash } from 'lucide-react';
+import { useState } from 'react';
+import VariantSelector from './VariantSelector';
 
 export default function AddToCartForm({
   variants,
 }: {
   variants: ProductWithRelations['variants'];
 }) {
-  const {
-    control,
-    handleSubmit,
-    setError,
-    formState: { isSubmitting, errors },
-  } = useForm<CartItemSchemaType>({
-    resolver: zodResolver(cartItemSchema),
-    defaultValues: {},
-  });
+  const addToCartItem = useCartStore(selectAddToCart);
+  const decreaseItemQuantity = useCartStore(selectDecrease);
 
-  function formSubmitFn(data: CartItemSchemaType) {
-    console.log(data);
-  }
+  const [variantId, setVariantId] = useState(variants[0].id);
+
+  const currentItem = useCartStore((state) =>
+    state.items?.find((item) => item.variantId === variantId),
+  );
+
+  const isItemInCart = currentItem && currentItem?.quantity > 0;
+
   return (
-    <form className="col-flex gap-4" onSubmit={handleSubmit(formSubmitFn)}>
-      {/* <Controller
-        name="colorId"
-        control={control}
-        render={({ field, fieldState }) => (
-          <div>
-            <ColorsRadioGroup
-              colors={colors}
-              checkedId={field.value}
-              onCheckedChange={field.onChange}
-            />
-            <FieldError errors={[fieldState.error]} />
-          </div>
-        )}
-      /> */}
-      <Controller
-        name="size"
-        control={control}
-        render={({ field, fieldState }) => (
-          <div>
-            <SizesRadioGroup
-              variants={variants}
-              selectedVariantId={field.value}
-              onChange={field.onChange}
-            />
-            <FieldError errors={[fieldState.error]} />
-          </div>
-        )}
-      />
+    <div className="col-flex gap-4">
+      <div>
+        <VariantSelector
+          variants={variants}
+          selectedVariantId={variantId}
+          onChange={setVariantId}
+        />
+      </div>
 
-      <Button className="">
-        <ShoppingCart className="size-5" />
-        <span>افزودن به سبد خرید</span>
-      </Button>
-    </form>
+      <div className="flex items-center gap-4">
+        <Button
+          type="button"
+          onClick={() => addToCartItem({ quantity: 1, variantId })}
+          variant={!isItemInCart ? 'default' : 'outline'}
+          className={!isItemInCart ? undefined : 'size-10!'}
+          size={!isItemInCart ? undefined : 'icon'}
+          // {...incrementBtnAttrs}
+        >
+          {!isItemInCart ? (
+            <>
+              <ShoppingCart className="size-5" />
+              <span>افزودن به سبد خرید</span>
+            </>
+          ) : (
+            <PlusIcon />
+          )}
+        </Button>
+
+        {isItemInCart && (
+          <>
+            <BodySm>{currentItem?.quantity}</BodySm>
+
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              className="size-10!"
+              onClick={() => decreaseItemQuantity(variantId)}
+            >
+              {currentItem?.quantity === 1 ? <Trash /> : <Minus />}
+            </Button>
+          </>
+        )}
+      </div>
+    </div>
   );
 }

@@ -4,7 +4,7 @@ import ColoredSquare from "@/shared/ColoredSquare";
 import { Caption, CaptionSm } from "@/shared/components/atoms/Typography";
 import { Badge } from "@/shared/components/ui/badge";
 import Image from "next/image";
-import ProductBtns from "./ProductBtn";
+import ProductBtns from "../../../shared/components/ProductBtn";
 
 const product = {
   id: "cmrfaq5qv0028j87csyh9evfa",

@@ -55,3 +55,4 @@ export const selectToggleSearchMenuOpen = (s: NavbarStoreState) =>
 export const selectToggleCategoriesMenuOpen = (s: NavbarStoreState) =>
   s.toggleCategoriesMenuOpen;
 export const selectCloseMenus = (s: NavbarStoreState) => s.closeMenus;
+

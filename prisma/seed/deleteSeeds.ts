@@ -1,7 +1,7 @@
-import db from "@/db";
+import db from '@/db';
 
 export default async function deleteSeeds() {
-  console.log("🧹 Cleaning up old data...");
+  console.log('🧹 Cleaning up old data...');
 
   // ۱. ابتدا جداول وابسته به محصول (تصاویر، تنوع‌ها و ویژگی‌ها) را پاک کنید
   // نکته: اگر نام این مدل‌ها در اسکیمای شما کمی متفاوت است، طبق ساختار خودتان هماهنگ کنید
@@ -27,5 +27,8 @@ export default async function deleteSeeds() {
   await db.banner.deleteMany();
   await db.setting.deleteMany();
 
-  console.log("🧹 Cleaning End");
+  await db.cart.deleteMany();
+  await db.cartItem.deleteMany();
+
+  console.log('🧹 Cleaning End');
 }

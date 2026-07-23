@@ -1,13 +1,11 @@
 "use server";
 
-import { auth } from "@/lib/auth";
 import { signIn } from "@/lib/auth-client";
 import paths from "@/shared/paths";
 import { loginSchema, LoginSchemaType } from "@/shared/schemas/login.schema";
 import { ToFormState } from "@/shared/types";
 import { APIError } from "better-auth/api";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 
@@ -15,7 +13,7 @@ type LoginFormState = ToFormState<LoginSchemaType>;
 
 
 export async function loginAction(
-    formState: LoginFormState,
+    _: LoginFormState,
     formData: FormData,
 ): Promise<LoginFormState> {
     const rawFields = Object.fromEntries(formData);

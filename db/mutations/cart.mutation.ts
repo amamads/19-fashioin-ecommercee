@@ -1,6 +1,8 @@
 'use server';
 
+import { CartItemType } from '@/shared/types/store';
 import db from '..';
+import { CartItemParams } from '@/shared/types/db';
 
 export const getOrCreateCart = async (userId: string) =>
   await db.cart.upsert({
@@ -11,18 +13,11 @@ export const getOrCreateCart = async (userId: string) =>
     },
   });
 
-// export const createCart = async (userId: string) =>
-//     await db.cart.create({ data: { userId } })
-
-export const getOrCreateCartItem = async ({
+export const upsertCartItem = async ({
   cartId,
   quantity,
   variantId,
-}: {
-  cartId: string;
-  quantity: number;
-  variantId: string;
-}) =>
+}: CartItemParams) =>
   await db.cartItem.upsert({
     where: {
       cartId_variantId: {
@@ -42,3 +37,63 @@ export const getOrCreateCartItem = async ({
       variantId,
     },
   });
+
+export const decreaseCartItemQuantity = async ({
+  cartId,
+  variantId,
+}: CartItemParams) =>
+  await db.cartItem.update({
+    where: {
+      cartId_variantId: {
+        cartId,
+        variantId,
+      },
+    },
+    data: {
+      quantity: {
+        decrement: 1,
+      },
+    },
+  });
+
+export const removeCartItem = async ({ cartId, variantId }: CartItemParams) =>
+  await db.cartItem.delete({
+    where: {
+      cartId_variantId: {
+        cartId,
+        variantId,
+      },
+    },
+  });
+
+export const syncCartWithDb = async (cartId: string, items: CartItemType[]) => {
+  try {
+    const syncOperations = items.map(({ quantity, variantId }) =>
+      db.cartItem.upsert({
+        where: {
+          cartId_variantId: {
+            cartId,
+            variantId,
+          },
+        },
+        update: {
+          quantity,
+        },
+        create: {
+          cartId: cartId,
+          variantId,
+          quantity,
+        },
+      }),
+    );
+
+    await Promise.all(syncOperations);
+
+    const updatedItems = await db.cartItem.findMany({
+      where: { cartId },
+    });
+    return { success: true, items: updatedItems };
+  } catch {
+    return { success: false, message: 'خطا در همگام‌سازی سبد خرید' };
+  }
+};

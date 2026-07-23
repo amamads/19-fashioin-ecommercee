@@ -4,6 +4,7 @@ import { signIn, signUp } from "@/lib/auth-client";
 import FormTextInput from "@/shared/components/FormTextInput";
 import { Button } from "@/shared/components/ui/button";
 import { FieldError, FieldGroup } from "@/shared/components/ui/field";
+import { onUserAuthenticated } from "@/shared/events";
 import paths from "@/shared/paths";
 import { loginSchema, LoginSchemaType } from "@/shared/schemas/login.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -22,8 +23,8 @@ export default function Login() {
   } = useForm<LoginSchemaType>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
-      // name: "amamads",
-      // email: "amir.1rpm@gmail.com",
+      email: "amir.1rpm@gmail.com",
+      password:'amir1385'
     },
   });
 
@@ -53,6 +54,7 @@ export default function Login() {
         onSuccess() {
           toast.success("خوش آمدید! ورود با موفقیت انجام شد.");
           router.replace(paths.home);
+          onUserAuthenticated();
         },
       },
     );

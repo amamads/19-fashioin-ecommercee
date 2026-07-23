@@ -1,12 +1,12 @@
 import {
   selectSearchMenuOpen,
   useNavbarStore,
-} from "@/shared/stores/navbarStore";
-import { Separator } from "../../ui/separator";
-import CollapsibleMenu from "../CollapsibleMenu";
-import PopularProducts from "./PopularProducts";
-import PopularSearches from "./PopularSearches";
-import SearchInput from "./SearchInput";
+} from '@/shared/stores/navbar.store';
+import { Separator } from '../../ui/separator';
+import CollapsibleMenu from '../CollapsibleMenu';
+import PopularProducts from './PopularProducts';
+import PopularSearches from './PopularSearches';
+import SearchInput from './SearchInput';
 
 export default function SearchMenu() {
   const searchMenuOpen = useNavbarStore(selectSearchMenuOpen);

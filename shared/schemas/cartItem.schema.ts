@@ -1,20 +1,21 @@
-import { Size } from "@/generated/prisma/enums";
-import z from "zod";
+import { z } from 'zod';
 
-
-// export const cartItemSchema = z.object({
-//     colorId: z.string("لطفاً رنگ مورد نظر خود را انتخاب کنید.").min(1, "انتخاب رنگ الزامی است."),
-//     size: z
-//         .string("لطفاً سایز مورد نظر خود را انتخاب کنید.")
-//         .min(1, "لطفاً سایز مورد نظر خود را انتخاب کنید.")
-//         .refine(
-//             (val) => Object.values(Size).includes(val as Size),
-//             { message: "سایز انتخاب شده معتبر نمی‌باشد." }
-//         )
-// });
 export const cartItemSchema = z.object({
-    variantId: z.string(),
-    quantity: z.number().min(1)
+  variantId: z
+    .string({
+      error: 'شناسه محصول نامعتبر است.',
+    })
+    .trim()
+    .min(1, 'شناسه محصول نامعتبر است.'),
+
+  quantity: z.number(),
+  // quantity: z.coerce
+  //   .number({
+  //     error: "تعداد نامعتبر است.",
+  //   })
+  //   .int("تعداد باید یک عدد صحیح باشد.")
+  //   .min(1, "حداقل تعداد ۱ است.")
+  //   .max(100, "حداکثر تعداد مجاز ۱۰۰ عدد است."),
 });
 
 export type CartItemSchemaType = z.infer<typeof cartItemSchema>;
