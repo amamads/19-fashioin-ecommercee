@@ -21,5 +21,8 @@ export const fetchCategoriesWithSubs = async () =>
 export const fetchCategoryBySlugWithParent = async (slug: string) =>
   await db.category.findFirst({
     where: { slug },
-    include:{parent:true}
+    include: { parent: true },
   });
+
+export const fetchParentCategories = async () =>
+  await db.category.findMany({ where: { parentId: null } });

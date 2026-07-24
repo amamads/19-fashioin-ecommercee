@@ -50,6 +50,12 @@ export type CategoryWithParent = Prisma.CategoryGetPayload<{
   };
 }>;
 
+export type AttributesWithValues = Prisma.AttributeGetPayload<{
+  include: {
+    values: true;
+  };
+}>;
+
 // *______ other ______*
 export type CartItemParams = {
   cartId: string;

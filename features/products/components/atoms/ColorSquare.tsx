@@ -21,7 +21,7 @@ export default function ColorSquare({
         } as React.CSSProperties
       }
       className={cn(
-        'size-8 rounded-xs transition-all bg-(--local-color) flex-center',
+        'size-8 rounded-xs cursor-pointer transition-all bg-(--local-color) flex-center',
         checked && 'outline outline-(--local-color) brightness-90',
         className,
       )}

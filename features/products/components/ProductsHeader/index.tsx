@@ -6,13 +6,14 @@ import { PropsWithClassName } from '@/shared/types';
 import { CategoryWithParent } from '@/shared/types/db';
 import { ArrowRight } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import FiltersSheet from './FilterSheet';
+import { ReactNode } from 'react';
 import SortSheet from './SortSheet';
 
 export default function ProductsHeader({
   className,
   category,
-}: PropsWithClassName & { category: CategoryWithParent | null }) {
+  filterSheet
+}: PropsWithClassName & { category: CategoryWithParent | null,filterSheet:ReactNode }) {
   const router = useRouter();
   const hasCategory = !!category;
 
@@ -37,7 +38,7 @@ export default function ProductsHeader({
       <div className="flex justify-between items-center">
         <Caption>تعداد محصولات: ۵۶ کالا</Caption>
         <div className="space-x-2">
-          <FiltersSheet />
+          {filterSheet}
           <SortSheet />
         </div>
       </div>
