@@ -1,24 +1,25 @@
 const paths = {
   auth: {
-    index: "/auth",
+    index: '/auth',
   },
-  home: "/",
+  home: '/',
   account: {
-    index: "/account",
+    index: '/account',
   },
   checkout: {
-    cart: "/cart",
-    checkout: "/checkout",
-    payment: "/payment",
+    cart: '/cart',
+    checkout: '/checkout',
+    payment: '/payment',
   },
   store: {
-    products: "/products",
-    productShow: (slug: string) => `/products/${slug}`,
+    products: '/products',
+    productShow: (slug: string) => `/products/p/${slug}`,
+    productsCategoryShow: (slug: string) => `/products/${slug}`,
   },
   info: {
-    about: "/about",
-    contactUs: "/contact-us",
-    terms: "/terms",
+    about: '/about',
+    contactUs: '/contact-us',
+    terms: '/terms',
   },
 } as const;
 

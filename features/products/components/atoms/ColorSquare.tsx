@@ -7,10 +7,12 @@ export default function ColorSquare({
   hex,
   checked,
   className,
+  ...props
 }: {
   hex: string;
   checked?: boolean;
-} & PropsWithClassName) {
+} & PropsWithClassName &
+  React.ComponentProps<'div'>) {
   return (
     <div
       style={
@@ -19,10 +21,11 @@ export default function ColorSquare({
         } as React.CSSProperties
       }
       className={cn(
-        'size-8 rounded-[4px] transition-all bg-(--local-color) flex-center',
+        'size-8 rounded-xs transition-all bg-(--local-color) flex-center',
         checked && 'outline outline-(--local-color) brightness-90',
         className,
       )}
+      {...props}
     >
       <Check className={cn(checked || 'hidden', 'text-background')} />
     </div>

@@ -1,4 +1,3 @@
-
 export interface PropsWithClassName {
   className?: string;
 }
@@ -14,3 +13,5 @@ export type ToFormState<T> = {
   }>;
   values?: Partial<T>;
 };
+
+export type ProductsPageParamsType = Promise<{ slug: string[] }>;

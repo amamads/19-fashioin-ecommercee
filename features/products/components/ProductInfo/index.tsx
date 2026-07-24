@@ -1,6 +1,6 @@
 import { averageNums, cn } from '@/lib/utils';
 import { PropsWithClassName } from '@/shared/types';
-import { CommentWithUser, ProductWithRelations } from '@/shared/types/db';
+import { ProductWithRelations } from '@/shared/types/db';
 import AddToCartForm from './AddToCartForm';
 import ProductHeader from './ProductHeader';
 import ProductSpecsAndPrice from './ProductSpecsAndPrice';
@@ -18,6 +18,7 @@ export default async function ProductInfo({
     variants,
     shortDescription,
     features,
+    category,
     reviews,
   } = product;
 
@@ -29,6 +30,7 @@ export default async function ProductInfo({
         name={name}
         commentsCount={reviews.length}
         rating={rating}
+        category={category}
       />
       <ProductSpecsAndPrice
         comparePrice={comparePrice}

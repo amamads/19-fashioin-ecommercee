@@ -6,9 +6,13 @@ import db from '..';
 const includeAllRelations = {
   images: true,
   attributes: true,
-  category: true,
   collections: true,
   features: true,
+  category: {
+    include: {
+      parent: true,
+    },
+  },
   variants: {
     include: {
       color: true,
@@ -24,6 +28,27 @@ const includeAllRelations = {
 export const fetchProducts = async () =>
   await db.product.findMany({
     include: includeAllRelations,
+    orderBy: {
+      createdAt: 'asc',
+    },
+  });
+
+export const fetchProductsByProductSlug = async (slug: string) =>
+  await db.product.findMany({
+    where: { slug },
+    include: includeAllRelations,
+    orderBy: {
+      createdAt: 'asc',
+    },
+  });
+
+export const fetchProductsByCategoryId = async (categoryId: string) =>
+  await db.product.findMany({
+    where: { categoryId },
+    include: includeAllRelations,
+    orderBy: {
+      createdAt: 'asc',
+    },
   });
 
 export const fetchProductBySlug = async (slug: string) =>

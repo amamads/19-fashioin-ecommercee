@@ -6,9 +6,13 @@ export type ProductWithRelations = Prisma.ProductGetPayload<{
   include: {
     images: true;
     attributes: true;
-    category: true;
     collections: true;
     features: true;
+    category: {
+      include: {
+        parent: true;
+      };
+    };
     reviews: {
       include: {
         user: true;
@@ -25,6 +29,24 @@ export type ProductWithRelations = Prisma.ProductGetPayload<{
 export type CommentWithUser = Prisma.ReviewGetPayload<{
   include: {
     user: true;
+  };
+}>;
+
+export type CategoryWishSubs = Prisma.CategoryGetPayload<{
+  include: {
+    subCategories: {
+      select: {
+        id: true;
+        slug: true;
+        name: true;
+      };
+    };
+  };
+}>;
+
+export type CategoryWithParent = Prisma.CategoryGetPayload<{
+  include: {
+    parent: true;
   };
 }>;
 

@@ -24,9 +24,6 @@ export default function CommentsList({
       {fetchedComments.map((comment) => (
         <Comment key={comment.id} comment={comment} />
       ))}
-      {/* {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
-        <Comment key={i} />
-      ))} */}
     </ScrollXAreaWithBtns>
   );
 }

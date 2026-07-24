@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { PropsWithClassName } from "./types";
+import { PropsWithClassName } from "../types";
 
 export default function ColoredSquare({
   hex,

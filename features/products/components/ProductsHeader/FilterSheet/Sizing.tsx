@@ -1,6 +1,6 @@
 // import { SizeCheckbox } from '@/features/products/components/atoms/SizeSquare';
 import { Size } from '@/generated/prisma/enums';
-import { SizeCheckbox } from '../atoms/SizeCheckbox';
+import { SizeCheckbox } from '../../atoms/SizeCheckbox';
 
 export default function Sizing() {
   return (
