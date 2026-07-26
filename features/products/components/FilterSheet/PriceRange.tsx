@@ -20,8 +20,8 @@ export default function PriceRange({
   onMinPriceChange,
   onMaxPriceChange,
   minLimit = 0,
-  maxLimit = 10_000_000,
-  step = 500_000,
+  maxLimit = 5_000_000,
+  step = 50_000,
 }: PriceRangeProps) {
   const currentMin = minPrice ?? minLimit;
   const currentMax = maxPrice ?? maxLimit;
@@ -50,7 +50,7 @@ export default function PriceRange({
               const val = e.target.value ? Number(e.target.value) : undefined;
               onMinPriceChange(val);
             }}
-            placeholder={minLimit.toLocaleString()}
+            placeholder={minLimit.toLocaleString('fa-IR')}
           />
           <InputGroupAddon align="inline-end" className="p-0! font-normal text-foreground">
             تومان
@@ -67,7 +67,7 @@ export default function PriceRange({
               const val = e.target.value ? Number(e.target.value) : undefined;
               onMaxPriceChange(val);
             }}
-            placeholder={maxLimit.toLocaleString()}
+            placeholder={maxLimit.toLocaleString('fa-IR')}
           />
           <InputGroupAddon align="inline-end" className="p-0! font-normal text-foreground">
             تومان

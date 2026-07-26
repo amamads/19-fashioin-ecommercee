@@ -5,11 +5,18 @@ import {
   syncCartWithDb,
   upsertCartItem,
 } from '@/db/mutations/cart.mutation';
-import { fetchCartItem, fetchCartItems } from '@/db/queries/cart.query';
+import {
+  fetchCartItem,
+  fetchCartItems
+} from '@/db/queries/cart.query';
+import { fetchProductsVariantByIdWithDetails } from '@/db/queries/productVariant.query';
 import getAuth from '@/shared/services/auth.service';
-import { CartItemType } from '@/shared/types/store';
+import { StoreCartItemType } from '@/shared/types/store';
 
-export async function addToCartAction({ quantity, variantId }: CartItemType) {
+export async function addToCartAction({
+  quantity,
+  variantId,
+}: StoreCartItemType) {
   try {
     const { user } = await getAuth();
     if (!user) {
@@ -64,7 +71,7 @@ export async function decreaseItemQuantityAction(variantId: string) {
   }
 }
 
-export async function syncCartAction(localItems: CartItemType[]) {
+export async function syncCartAction(localItems: StoreCartItemType[]) {
   try {
     const { user } = await getAuth();
 
@@ -125,4 +132,9 @@ export async function getCartAction() {
       message: 'خطایی در دریافت سبد خرید رخ داد. لطفاً دوباره تلاش کنید.',
     };
   }
+}
+
+export async function fetchCartItemsAction(variantIds: string[]) {
+  if (variantIds.length === 0) return [];
+  return fetchProductsVariantByIdWithDetails(variantIds);
 }

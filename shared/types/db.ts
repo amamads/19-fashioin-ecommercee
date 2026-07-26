@@ -5,9 +5,13 @@ import { Prisma } from '@/generated/prisma/client';
 export type ProductWithRelations = Prisma.ProductGetPayload<{
   include: {
     images: true;
-    attributes: true;
     collections: true;
     features: true;
+    attributes: {
+      include: {
+        attributeValue: true;
+      };
+    };
     category: {
       include: {
         parent: true;
@@ -56,9 +60,39 @@ export type AttributesWithValues = Prisma.AttributeGetPayload<{
   };
 }>;
 
+export type CartItemWithVariant = Prisma.CartItemGetPayload<{
+  include: {
+    variant: {
+      include: {
+        color: true;
+        product: {
+          include: {
+            images: true;
+          };
+        };
+      };
+    };
+  };
+}>;
+export type ProductsVariantDetails =
+  Prisma.ProductVariantGetPayload<{
+    include: {
+      color: true;
+      product: {
+        include: {
+          images: true;
+        };
+      };
+    };
+  }>;
+
 // *______ other ______*
 export type CartItemParams = {
   cartId: string;
   variantId: string;
   quantity?: number;
+};
+
+export type CartItemWithVariantDetails = ProductsVariantDetails & {
+  quantity: number;
 };

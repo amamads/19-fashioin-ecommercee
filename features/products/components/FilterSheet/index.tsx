@@ -1,5 +1,4 @@
-import { fetchAttributesWithValue } from '@/db/queries/attribute.query';
-import { fetchColors } from '@/db/queries/color.query';
+import { Color } from '@/generated/prisma/client';
 import { BodySm } from '@/shared/components/atoms/Typography';
 import { Button } from '@/shared/components/ui/button';
 import { Separator } from '@/shared/components/ui/separator';
@@ -9,15 +8,22 @@ import {
   SheetContent,
   SheetTrigger,
 } from '@/shared/components/ui/sheet';
+import { AttributesWithValues } from '@/shared/types/db';
 import { Funnel, XIcon } from 'lucide-react';
 import ProductFiltersForm from './ProductFiltersForm';
 
-export default async function FiltersSheet() {
-  const colors = await fetchColors();
-  const attributes = await fetchAttributesWithValue();
+export default async function FiltersSheet({
+  colors,
+  attributes,
+}: {
+  colors: Color[];
+  attributes: AttributesWithValues[];
+}) {
+  // const colors = await fetchColors();
+  // const attributes = await fetchAttributesWithValues();
 
   return (
-    <Sheet open>
+    <Sheet>
       <SheetTrigger asChild>
         <Button variant="outline" size="icon" className="border-neutral-11">
           <Funnel className="text-neutral-11" />

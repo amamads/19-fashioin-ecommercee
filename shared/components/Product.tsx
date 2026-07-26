@@ -60,7 +60,7 @@ export default async function Product({
             {comparePrice}
           </CaptionSm>
           <BodySm>
-            <span>{price.toLocaleString('fa')}</span>
+            <span>{price.toLocaleString('fa-IR')}</span>
             <span>تومان</span>
           </BodySm>
         </div>

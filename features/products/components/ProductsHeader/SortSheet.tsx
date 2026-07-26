@@ -15,12 +15,13 @@ import { ArrowDownNarrowWide, XIcon } from 'lucide-react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
 const sortOptions = [
-  { label: 'پرفروش‌ترین', value: 'best-selling' },
-  { label: 'پربازدیدترین', value: 'most-viewed' },
-  { label: 'محبوب‌ترین', value: 'most-popular' },
-  { label: 'جدیدترین', value: 'newest' },
+  { label: 'بر اساس حروف الفبا', value: 'asc' },
+  { label: 'بر اساس حروف الفبا از اخر', value: 'desc' },
   { label: 'قیمت از کم به زیاد', value: 'price-asc' },
   { label: 'قیمت از زیاد به کم', value: 'price-desc' },
+  { label: 'جدیدترین', value: 'newest' },
+  { label: 'قدیمی ترین', value: 'oldest' },
+  { label: 'محبوب‌ترین', value: 'most-popular' },
 ] as const;
 
 export default function SortSheet() {

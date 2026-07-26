@@ -23,12 +23,11 @@ export default function CheckoutPage() {
     <div className="space-y-8">
       <SharedCheckoutHead title="تکمیل اطلاعات" />
       <Stepper step={2} />
-      {/* <OrderMethod /> */}
       <RadioGroupWidhTitle title="روش تحویل سفارش" values={radioGroupValues} />
       <AddressesList />
       <DeliveryTime />
       <OrderNote />
-      <CartPaymentDetails />
+      {/* <CartPaymentDetails /> */}
       {/* <CheckoutFooter /> */}
             <CheckoutPagesFooter route={paths.checkout.payment} btnLabel="تایید و ادامه"/>
       

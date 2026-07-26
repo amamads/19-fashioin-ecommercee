@@ -32,7 +32,7 @@ export default function FilterCheckboxGroupWithLabel({
         return (
           <div key={id} className="flex items-center gap-2">
             <Checkbox
-              id={slug}
+              id={id}
               checked={checked}
               onCheckedChange={() => handleOnCheckedChange(slug)}
             />

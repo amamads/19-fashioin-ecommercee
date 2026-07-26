@@ -9,18 +9,20 @@ import {
 } from '@/shared/components/ui/accordion';
 import { Button } from '@/shared/components/ui/button';
 import { Separator } from '@/shared/components/ui/separator';
+import { SheetClose } from '@/shared/components/ui/sheet';
 import {
   productFiltersSchema,
   ProductFiltersSchemaType,
 } from '@/shared/schemas/productFiltersSchema.schema';
 import { AttributesWithValues } from '@/shared/types/db';
 import { zodResolver } from '@hookform/resolvers/zod';
-import React from 'react';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import React, { useEffect } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import FilterCheckboxGroupWithLabel from './FilterCheckboxGroupWithLabel';
 import FilterColorGroup from './FilterColorGroup';
-import PriceRange from './PriceRange';
 import FilterSizeGroup from './FilterSizeGroup';
+import PriceRange from './PriceRange';
 
 export default function ProductFiltersForm({
   colors,
@@ -29,12 +31,15 @@ export default function ProductFiltersForm({
   colors: Color[];
   attributes: AttributesWithValues[];
 }) {
-  
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
   const selectAttribute = (slug: string) =>
     attributes.find((attr) => attr.slug === slug);
 
-  const { control, handleSubmit, setValue } = useForm<ProductFiltersSchemaType>(
-    {
+  const { control, reset, handleSubmit, setValue } =
+    useForm<ProductFiltersSchemaType>({
       resolver: zodResolver(productFiltersSchema),
       defaultValues: {
         clothingType: [],
@@ -43,11 +48,10 @@ export default function ProductFiltersForm({
         fabricMaterial: [],
         bodyShape: [],
         clothingDesign: [],
-        minPrice: 0,
-        maxPrice: 2_000_000,
+        minPrice: undefined,
+        maxPrice: undefined,
       },
-    },
-  );
+    });
 
   const minPrice = useWatch({ control, name: 'minPrice' }) as number;
   const maxPrice = useWatch({ control, name: 'maxPrice' }) as number;
@@ -143,8 +147,81 @@ export default function ProductFiltersForm({
   ];
 
   function submitFormFn(data: ProductFiltersSchemaType) {
-    console.log('success', data);
+    const params = new URLSearchParams(searchParams.toString());
+
+    const arrayFilters = [
+      { key: 'colors', values: data.colors },
+      { key: 'sizes', values: data.sizes },
+      { key: 'fabricMaterial', values: data.fabricMaterial },
+      { key: 'bodyShape', values: data.bodyShape },
+      { key: 'clothingDesign', values: data.clothingDesign },
+      { key: 'clothingType', values: data.clothingType },
+    ];
+
+    arrayFilters.forEach(({ key, values }) => {
+      if (values && values.length > 0) {
+        params.set(key, values.join(','));
+      } else {
+        params.delete(key);
+      }
+    });
+
+    if (data.minPrice !== undefined && data.minPrice !== null) {
+      params.set('minPrice', data.minPrice.toString());
+    } else {
+      params.delete('minPrice');
+    }
+
+    if (data.maxPrice !== undefined && data.maxPrice !== null) {
+      params.set('maxPrice', data.maxPrice.toString());
+    } else {
+      params.delete('maxPrice');
+    }
+
+    router.push(`${pathname}?${params.toString()}`);
   }
+
+  function handleReset() {
+    reset();
+
+    const params = new URLSearchParams(searchParams.toString());
+    const filterKeys = [
+      'colors',
+      'sizes',
+      'fabricMaterial',
+      'bodyShape',
+      'clothingDesign',
+      'clothingType',
+      'minPrice',
+      'maxPrice',
+    ];
+
+    filterKeys.forEach((key) => params.delete(key));
+    router.push(`${pathname}?${params.toString()}`);
+  }
+
+  useEffect(() => {
+    const getArrayParam = (key: string) => {
+      const val = searchParams.get(key);
+      return val ? val.split(',') : [];
+    };
+
+    const getNumberParam = (key: string) => {
+      const val = searchParams.get(key);
+      return val ? Number(val) : undefined;
+    };
+
+    reset({
+      colors: getArrayParam('colors'),
+      sizes: getArrayParam('sizes'),
+      fabricMaterial: getArrayParam('fabricMaterial'),
+      bodyShape: getArrayParam('bodyShape'),
+      clothingDesign: getArrayParam('clothingDesign'),
+      clothingType: getArrayParam('clothingType'),
+      minPrice: getNumberParam('minPrice'),
+      maxPrice: getNumberParam('maxPrice'),
+    });
+  }, [searchParams, reset]);
 
   return (
     <form onSubmit={handleSubmit(submitFormFn)}>
@@ -162,12 +239,21 @@ export default function ProductFiltersForm({
         ))}
       </Accordion>
       <footer className="flex gap-4">
-        <Button className="flex-1" variant="outline">
-          حذف فیلتر ها
-        </Button>
-        <Button className="flex-1" type="submit">
-          اعمال کنید
-        </Button>
+        <SheetClose asChild>
+          <Button
+            className="flex-1"
+            variant="outline"
+            type="button"
+            onClick={handleReset}
+          >
+            حذف فیلتر ها
+          </Button>
+        </SheetClose>
+        <SheetClose asChild>
+          <Button className="flex-1" type="submit">
+            اعمال کنید
+          </Button>
+        </SheetClose>
       </footer>
     </form>
   );

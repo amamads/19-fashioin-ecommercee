@@ -2,5 +2,5 @@
 
 import db from '..';
 
-export const fetchAttributesWithValue = async () =>
+export const fetchAttributesWithValues = async () =>
   await db.attribute.findMany({ include: { values: true } });

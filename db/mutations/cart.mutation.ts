@@ -1,6 +1,6 @@
 'use server';
 
-import { CartItemType } from '@/shared/types/store';
+import { StoreCartItemType } from '@/shared/types/store';
 import db from '..';
 import { CartItemParams } from '@/shared/types/db';
 
@@ -66,7 +66,10 @@ export const removeCartItem = async ({ cartId, variantId }: CartItemParams) =>
     },
   });
 
-export const syncCartWithDb = async (cartId: string, items: CartItemType[]) => {
+export const syncCartWithDb = async (
+  cartId: string,
+  items: StoreCartItemType[],
+) => {
   try {
     const syncOperations = items.map(({ quantity, variantId }) =>
       db.cartItem.upsert({

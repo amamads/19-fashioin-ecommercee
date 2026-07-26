@@ -37,8 +37,8 @@ export default function CategoryMenu() {
         >
           همه محصولات
         </Button>
-        {categories.map(({ name, subCategories, order, slug }) => (
-          <AccordionItem value={name} key={order}>
+        {categories.map(({ name, subCategories, order, id, slug }) => (
+          <AccordionItem value={name} key={id}>
             <AccordionTrigger>{name}</AccordionTrigger>
             <AccordionContent className="grid justify-start">
               {subCategories.map(({ name: subName, slug: subSlug }) => (

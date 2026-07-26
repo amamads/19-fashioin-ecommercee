@@ -7,17 +7,17 @@ import {
 import { toast } from 'sonner';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { CartItemType } from '../types/store';
+import { StoreCartItemType } from '../types/store';
 
 type CartStoreState = {
-  items: CartItemType[];
+  items: StoreCartItemType[];
   userIsLoggedIn: boolean;
   setUserIsLoggedIn: (bool: boolean) => void;
 
   syncCartWithServer: () => Promise<void>;
   fetchServerCart: () => Promise<void>;
 
-  addToCart: (item: CartItemType) => Promise<void>;
+  addToCart: (item: StoreCartItemType) => Promise<void>;
   decrease: (variantId: string) => Promise<void>;
 
   clearStoreCart: () => void;

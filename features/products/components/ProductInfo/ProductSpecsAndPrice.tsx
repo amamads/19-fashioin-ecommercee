@@ -17,11 +17,11 @@ export default function ProductSpecsAndPrice({
       <div className="flex gap-2 items-center">
         {comparePrice && (
           <CaptionSm className="line-through">
-            {comparePrice.toLocaleString()}
+            {comparePrice.toLocaleString('fa-IR')}
           </CaptionSm>
         )}
         <H6>
-          <span>{price.toLocaleString()}</span> <span>تومان</span>
+          <span>{price.toLocaleString('fa-IR')}</span> <span>تومان</span>
         </H6>
       </div>
       <div className="space-y-2">
