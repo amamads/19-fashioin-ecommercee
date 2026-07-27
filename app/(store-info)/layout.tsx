@@ -3,7 +3,7 @@ import LayoutContainer from "@/shared/components/LayoutContainer";
 import Navbar from "@/shared/components/Navbar";
 
 import type { Metadata } from "next";
-import StoreBreadcrumb from "./_components/StoreBreadcrumb";
+// import StoreBreadcrumb from "./_components/StoreBreadcrumb";
 
 export const metadata: Metadata = {
   title: "in store layout",

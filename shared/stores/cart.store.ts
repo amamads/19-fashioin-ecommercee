@@ -1,6 +1,7 @@
 import {
   addToCartAction,
   decreaseItemQuantityAction,
+  fetchCartItemsAction,
   getCartAction,
   syncCartAction,
 } from '@/actions/cart.action';
@@ -8,17 +9,28 @@ import { toast } from 'sonner';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { StoreCartItemType } from '../types/store';
+import {
+  CartItemWithVariantDetails,
+  ProductsVariantDetails,
+} from '../types/db';
 
 type CartStoreState = {
   items: StoreCartItemType[];
+  dbCartItems: ProductsVariantDetails[];
+  mergedCartItems: CartItemWithVariantDetails[];
+  postPrice: number;
+
   userIsLoggedIn: boolean;
+
   setUserIsLoggedIn: (bool: boolean) => void;
 
-  syncCartWithServer: () => Promise<void>;
-  fetchServerCart: () => Promise<void>;
+  fetchCartDetails: () => Promise<void>;
 
   addToCart: (item: StoreCartItemType) => Promise<void>;
   decrease: (variantId: string) => Promise<void>;
+
+  syncCartWithServer: () => Promise<void>;
+  fetchServerCart: () => Promise<void>;
 
   clearStoreCart: () => void;
 };
@@ -27,10 +39,39 @@ export const useCartStore = create<CartStoreState>()(
   persist(
     (set, get) => ({
       items: [],
+      dbCartItems: [],
+      mergedCartItems: [],
+      postPrice: 75_000,
       userIsLoggedIn: false,
 
       setUserIsLoggedIn: (bool) => {
         set({ userIsLoggedIn: bool });
+      },
+
+      fetchCartDetails: async () => {
+        const variantIds = get().items.map((i) => i.variantId);
+
+        if (variantIds.length === 0) {
+          set({ dbCartItems: [], mergedCartItems: [] });
+          return;
+        }
+
+        try {
+          const result = await fetchCartItemsAction(variantIds);
+          const items = get().items;
+
+          const merged = result.map((variant) => {
+            const storeItem = items.find((i) => i.variantId === variant.id);
+            return {
+              ...variant,
+              quantity: storeItem?.quantity ?? 0,
+            };
+          });
+
+          set({ dbCartItems: result, mergedCartItems: merged }); // ✅ هر دو رو یه‌جا ست کن
+        } catch {
+          toast.error('خطا در دریافت اطلاعات سبد خرید');
+        }
       },
 
       addToCart: async (item) => {
@@ -53,6 +94,8 @@ export const useCartStore = create<CartStoreState>()(
             items: [...state.items, item],
           };
         });
+
+        get().fetchCartDetails();
 
         const { userIsLoggedIn } = get();
         if (!userIsLoggedIn) return;
@@ -82,6 +125,8 @@ export const useCartStore = create<CartStoreState>()(
             .filter((item) => item.quantity > 0),
         }));
 
+        get().fetchCartDetails();
+
         const { userIsLoggedIn } = get();
         if (!userIsLoggedIn) return;
 
@@ -89,6 +134,7 @@ export const useCartStore = create<CartStoreState>()(
 
         if (!result.success) {
           set({ items: previousItems });
+          get().fetchCartDetails();
           toast.error(result.message || 'خطا در به‌روزرسانی سبد خرید');
         } else {
           toast.success('سبد خرید به‌روزرسانی شد');
@@ -112,6 +158,8 @@ export const useCartStore = create<CartStoreState>()(
               variantId,
             })),
           });
+
+          get().fetchCartDetails();
         } catch (error) {
           const errorMessage =
             error instanceof Error ? error.message : 'خطایی رخ داد';
@@ -133,6 +181,8 @@ export const useCartStore = create<CartStoreState>()(
               variantId,
             })),
           });
+
+          get().fetchCartDetails();
         } catch (error) {
           const errorMessage =
             error instanceof Error ? error.message : 'خطایی رخ داد';
@@ -140,7 +190,7 @@ export const useCartStore = create<CartStoreState>()(
         }
       },
 
-      clearStoreCart: () => set({ items: [] }),
+      clearStoreCart: () => set({ items: [], dbCartItems: [] }),
     }),
     {
       name: 'cart-store',
@@ -150,13 +200,38 @@ export const useCartStore = create<CartStoreState>()(
 );
 
 export const selectCartItems = (s: CartStoreState) => s.items;
+export const selectDbCartItems = (s: CartStoreState) => s.dbCartItems;
+export const selectFetchCartDetails = (s: CartStoreState) => s.fetchCartDetails;
+export const selectCartPostPrice = (s: CartStoreState) => s.postPrice;
+
+export const selectMergedCartItems = (s: CartStoreState) => s.mergedCartItems;
+
 export const selectSetUserIsLoggedIn = (s: CartStoreState) =>
   s.setUserIsLoggedIn;
-
 export const selectSyncCartWithServer = (s: CartStoreState) =>
   s.syncCartWithServer;
 export const selectFetchServerCart = (s: CartStoreState) => s.fetchServerCart;
-
 export const selectAddToCart = (s: CartStoreState) => s.addToCart;
 export const selectDecrease = (s: CartStoreState) => s.decrease;
 export const selectClearStoreCart = (s: CartStoreState) => s.clearStoreCart;
+
+export const selectItemsQuantityCount = (s: CartStoreState) =>
+  s.mergedCartItems.reduce((total, current) => total + current.quantity, 0);
+export const selectItemsSumPrice = (s: CartStoreState) =>
+  s.mergedCartItems.reduce(
+    (total, current) => total + current.product.price * current.quantity,
+    0,
+  );
+export const selectItemsSumDiscountPrice = (s: CartStoreState) =>
+  s.mergedCartItems.reduce(
+    (total, { product }) =>
+      product.comparePrice
+        ? total + product.comparePrice - product.price
+        : total + product.price,
+    0,
+  );
+export const selectCartFinalPrice = (s: CartStoreState) =>
+  s.mergedCartItems.reduce(
+    (total, current) => total + current.product.price * current.quantity,
+    0,
+  ) + s.postPrice;

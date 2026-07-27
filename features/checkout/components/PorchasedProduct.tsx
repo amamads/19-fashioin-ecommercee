@@ -1,18 +1,21 @@
+'use client';
+
 import { DiscountCalculation } from '@/lib/utils';
 import { Caption, CaptionSm } from '@/shared/components/atoms/Typography';
 import ColoredSquare from '@/shared/components/ColoredSquare';
 import ProductBtn from '@/shared/components/ProductBtn';
+import { Badge } from '@/shared/components/ui/badge';
 import { Separator } from '@/shared/components/ui/separator';
-import { CartItemWithVariantDetails } from '@/shared/types/db';
+import {
+  selectMergedCartItems,
+  useCartStore,
+} from '@/shared/stores/cart.store';
 import Image from 'next/image';
 import React from 'react';
-import { Badge } from '@/shared/components/ui/badge';
 
-export default function PorchasedProduct({
-  cartItems,
-}: {
-  cartItems: CartItemWithVariantDetails[];
-}) {
+export default function PorchasedProduct() {
+  const cartItems = useCartStore(selectMergedCartItems);
+
   if (!cartItems) return <div>صبر کنید</div>;
   return (
     <main className="space-y-4">
@@ -31,7 +34,7 @@ export default function PorchasedProduct({
                 <Image
                   src={image.url}
                   alt={image.alt ?? 'cart item'}
-                  className='object-cover'
+                  className="object-cover"
                   fill
                 />
               </div>
@@ -55,7 +58,8 @@ export default function PorchasedProduct({
                         </div>
                       )}
                       <Caption>
-                        <span>{price.toLocaleString('fa-IR')}</span> <span>تومان</span>
+                        <span>{price.toLocaleString('fa-IR')}</span>{' '}
+                        <span>تومان</span>
                       </Caption>
                     </div>
                   </div>

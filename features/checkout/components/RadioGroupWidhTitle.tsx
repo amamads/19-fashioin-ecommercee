@@ -1,6 +1,6 @@
-import { H5 } from "@/shared/components/atoms/Typography";
-import { Label } from "@/shared/components/ui/label";
-import { RadioGroup, RadioGroupItem } from "@/shared/components/ui/radio-group";
+import { H5 } from '@/shared/components/atoms/Typography';
+import { Label } from '@/shared/components/ui/label';
+import { RadioGroup, RadioGroupItem } from '@/shared/components/ui/radio-group';
 
 export default function RadioGroupWidhTitle({
   title,
@@ -14,7 +14,7 @@ export default function RadioGroupWidhTitle({
       <H5>{title}</H5>
       <RadioGroup
         className="border rounded-md flex gap-6 p-4"
-        defaultValue="courier"
+        defaultValue={values[0].value}
       >
         {values.map(({ value, label }) => (
           <div className="flex gap-1" key={value}>
