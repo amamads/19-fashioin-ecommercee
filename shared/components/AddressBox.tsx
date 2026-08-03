@@ -13,11 +13,11 @@ export default function AddressBox({
 }) {
   return (
     <Card
-      className={cn(isSelected && 'border-primary', 'text-neutral-11 p-6')}
+      className={cn(isSelected && 'ring-primary!', 'text-neutral-11 p-6')}
       key={id}
     >
       <div className="flex gap-2">
-        <CaptionSm className="text-inherit! flex gap-1">
+        <CaptionSm className="text-inherit! flex gap-1 text-justify">
           <MapPin className="size-4 text-neutral-9" />
           <span>{address}</span>
         </CaptionSm>

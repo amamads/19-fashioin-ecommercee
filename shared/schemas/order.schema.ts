@@ -16,3 +16,11 @@ export const orderSchema = z.object({
 });
 
 export type OrderSchemaType = z.infer<typeof orderSchema>;
+
+export const orderFromDefaultValues: OrderSchemaType = {
+  deliveryMethod: 'IN_PERSON',
+  addressId: '',
+  deliveryDate: new Date(),
+  deliveryTimeSlot: '',
+  note: '',
+};

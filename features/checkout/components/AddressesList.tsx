@@ -9,7 +9,17 @@ import { useState } from 'react';
 import { Button } from '@/shared/components/ui/button';
 import { PlusCircle } from 'lucide-react';
 
-export default function AddressesList({ addresses }: { addresses: Address[] }) {
+export default function AddressesList({
+  addresses,
+  name,
+  value,
+  onChange,
+}: {
+  addresses: Address[];
+  name: string;
+  value?: string;
+  onChange?: (val: string) => void;
+}) {
   const [openDialog, setOpenDialog] = useState(false);
 
   return (
@@ -38,7 +48,12 @@ export default function AddressesList({ addresses }: { addresses: Address[] }) {
           <Button onClick={() => setOpenDialog((i) => !i)}>افزودن آدرس</Button>
         </Card>
       ) : (
-        <SelectAddresses addresses={addresses} />
+        <SelectAddresses
+          addresses={addresses}
+          name={name}
+          value={value}
+          onChange={onChange}
+        />
       )}
       <AddAddressDialog open={openDialog} setOpen={setOpenDialog} />
     </div>

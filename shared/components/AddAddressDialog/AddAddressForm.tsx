@@ -36,9 +36,7 @@ export default function AddressForm({
   });
 
   async function onSubmit(data: AddressSchemaOutputType) {
-    console.log(data);
     const result = await createAddressAction(data);
-    console.log(result);
 
     const hasErrors = Object.keys(result.errors ?? {}).length > 0;
 

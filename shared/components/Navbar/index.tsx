@@ -26,10 +26,10 @@ import UserDropdown from './UserDropdown';
 export default function Navbar() {
   const searchMenuOpen = useNavbarStore(selectSearchMenuOpen);
   const mainMenuOpen = useNavbarStore(selectMainMenuOpen);
-  const toggleSearchMenuOpen = useNavbarStore(selectToggleSearchMenuOpen);
+  const hiddenNavbar = useNavbarStore(selectHiddenNavbar);
   const toggleMainMenuOpen = useNavbarStore(selectToggleMainMenuOpen);
   const closeMenus = useNavbarStore(selectCloseMenus);
-  const hiddenNavbar = useNavbarStore(selectHiddenNavbar);
+  const toggleSearchMenuOpen = useNavbarStore(selectToggleSearchMenuOpen);
   const setHiddenNavbar = useNavbarStore(selectSetHiddenNavbar);
 
   useEffect(() => {
