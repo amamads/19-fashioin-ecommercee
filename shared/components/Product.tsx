@@ -1,53 +1,70 @@
-'use client'
+import { cn } from '@/lib/utils';
+import Image from 'next/image';
+import Link from 'next/link';
+import { FaHeart, FaRegHeart } from 'react-icons/fa';
+import paths from '../paths';
+import { PropsWithClassName } from '../types';
+import { ProductWithRelations } from '../types/db';
+import { BodySm, CaptionSm } from './atoms/Typography';
+import ColoredSquare from './ColoredSquare';
+import { Badge } from './ui/badge';
 
-import { cn } from "@/lib/utils";
-import { PropsWithClassName } from "../types";
-import Image from "next/image";
-import { BodySm } from "./atoms/Typography";
-import { Heart } from "lucide-react";
-import paths from "../paths";
-import { useRouter } from "next/navigation";
-import ColoredSquare from "../ColoredSquare";
+export default async function Product({
+  className,
+  product,
+}: PropsWithClassName & { product: ProductWithRelations }) {
+  const {
+    name,
+    slug,
+    price,
+    comparePrice,
+    isPublished,
+    images,
+    variants,
+    category,
+  } = product;
 
-export default function Product({ className }: PropsWithClassName) {
-  const router = useRouter();
-  const colors = [
-    { name: "مشکی", hex: "#2A0505" },
-    { name: "قهوه‌ای", hex: "#7C6666" },
-    { name: "قهوه‌ای روشن", hex: "#A77A78" },
-    { name: "گلبهی", hex: "#F6A68B" },
-  ],
-    price = 3_502_000;
+  const mainImage = images.find((img) => img.order === 1);
   return (
-
-    <div className={cn(className, "space-y-2.5 text-right")} onClick={() => router.push(paths.store.productShow('demo'))}>
-      <div className="relative">
+    <div className={cn(className, 'space-y-2.5 text-right')}>
+      <div className="relative w-42 min-h-60">
         <Image
-          src="/product-image2.png"
-          alt="product"
-          className="min-w-41.75"
-          width={167}
-          height={239}
+          src={mainImage?.url || '/images/placeholder.png'}
+          alt={mainImage?.alt || 'تصویر محصول'}
+          className="min-w-41.75 object-cover"
+          fill
         />
         <button className="absolute top-3 right-3">
-          <Heart className="size-6 text-neutral-8" />
+          {isPublished ? (
+            <FaRegHeart className="size-6 text-neutral-8" />
+          ) : (
+            <FaHeart className="size-6 text-neutral-8" />
+          )}
         </button>
       </div>
-      <BodySm>لباس میدی مدرن رایا</BodySm>
-      <div className="flex gap-1">
-        {colors.map(({ hex }) => (
-          <ColoredSquare key={hex} hex={hex} />
-          // <div
-          //   key={hex}
-          //   className="size-5 rounded-xs"
-          //   style={{ backgroundColor: hex }}
-          // />
-        ))}
-      </div>
-      <BodySm>
-        <span>{price.toLocaleString("fa")}</span>
-        <span>تومان</span>
-      </BodySm>
+      <Link className="space-y-2.5" href={paths.store.productShow(slug)}>
+        <BodySm>{name}</BodySm>
+        <div className="flex gap-1">
+          {variants.map(({ color: { hex } },i) => (
+            <ColoredSquare key={i} hex={hex} />
+          ))}
+        </div>
+        <div className="flex gap-1">
+          {category.parent && (
+            <Badge variant="outline">{category.parent.name}</Badge>
+          )}
+          <Badge variant="outline">{category.name}</Badge>
+        </div>
+        <div className="flex gap-2 items-center">
+          <CaptionSm className="text-neutral-8 line-through">
+            {comparePrice}
+          </CaptionSm>
+          <BodySm>
+            <span>{price.toLocaleString('fa-IR')}</span>
+            <span>تومان</span>
+          </BodySm>
+        </div>
+      </Link>
     </div>
   );
 }

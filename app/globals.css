@@ -78,7 +78,7 @@
   --color-neutral-2: var(--neutral-2);
   --color-neutral-1: var(--neutral-1);
 
-  
+
   --color-success: var(--success);
   --color-success-shade-4: var(--success-shade-4);
   --color-success-shade-3: var(--success-shade-3);
@@ -108,7 +108,7 @@
   --color-warning-tint-3: var(--warning-tint-3);
   --color-warning-tint-2: var(--warning-tint-2);
   --color-warning-tint-1: var(--warning-tint-1);
-  
+
   --color-info: var(--info);
   --color-info-shade-4: var(--info-shade-4);
   --color-info-shade-3: var(--info-shade-3);
@@ -317,6 +317,10 @@
   body {
     @apply bg-background text-foreground;
   }
+
+  button {
+    @apply cursor-pointer
+  }
 }
 
 @layer components {
@@ -345,6 +349,7 @@
   .transition-show {
     @apply duration-500 visible opacity-100
   }
+
   .transition-hide {
     @apply duration-500 invisible opacity-0
   }

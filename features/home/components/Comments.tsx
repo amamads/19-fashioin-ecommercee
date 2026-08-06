@@ -6,9 +6,9 @@ import ScrollXAreaWithBtns from "@/shared/components/ScrollXAreaWithBtns";
 import { PropsWithClassName } from "@/shared/types";
 
 export default function Comments({ className }: PropsWithClassName) {
-
   return (
-    <ScrollXAreaWithBtns className={className}
+    <ScrollXAreaWithBtns
+      className={className}
       header={
         <H5 className="flex gap-2">
           رضایت شما
@@ -21,5 +21,5 @@ export default function Comments({ className }: PropsWithClassName) {
         <Comment key={i} />
       ))}
     </ScrollXAreaWithBtns>
-  )
+  );
 }

@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import { cn } from "@/lib/utils";
-import paths from "@/shared/paths";
+import { cn } from '@/lib/utils';
+import paths from '@/shared/paths';
 import {
   selectCloseMenus,
   selectHiddenNavbar,
@@ -11,26 +11,26 @@ import {
   selectToggleMainMenuOpen,
   selectToggleSearchMenuOpen,
   useNavbarStore,
-} from "@/shared/stores/navbarStore";
-import { MenuIcon, Search, ShoppingCart, User } from "lucide-react";
-import Link from "next/link";
-import { useEffect } from "react";
-import Logo from "../atoms/Logo";
-import { Button } from "../ui/button";
-import { Separator } from "../ui/separator";
-import MainMenu from "./MainMenu";
-import MenuBtn from "./MenuBtn";
-import SearchMenu from "./SearchMenu";
+} from '@/shared/stores/navbar.store';
+import { MenuIcon, Search, ShoppingCart } from 'lucide-react';
+import Link from 'next/link';
+import { useEffect } from 'react';
+import Logo from '../atoms/Logo';
+import { Button } from '../ui/button';
+import { Separator } from '../ui/separator';
+import MainMenu from './MainMenu';
+import MenuBtn from './MenuBtn';
+import SearchMenu from './SearchMenu';
+import UserDropdown from './UserDropdown';
 
 export default function Navbar() {
   const searchMenuOpen = useNavbarStore(selectSearchMenuOpen);
   const mainMenuOpen = useNavbarStore(selectMainMenuOpen);
-  const toggleSearchMenuOpen = useNavbarStore(selectToggleSearchMenuOpen);
+  const hiddenNavbar = useNavbarStore(selectHiddenNavbar);
   const toggleMainMenuOpen = useNavbarStore(selectToggleMainMenuOpen);
-  const closeMenus = useNavbarStore(selectCloseMenus)
-  const hiddenNavbar = useNavbarStore(selectHiddenNavbar)
-  const setHiddenNavbar = useNavbarStore(selectSetHiddenNavbar)
-
+  const closeMenus = useNavbarStore(selectCloseMenus);
+  const toggleSearchMenuOpen = useNavbarStore(selectToggleSearchMenuOpen);
+  const setHiddenNavbar = useNavbarStore(selectSetHiddenNavbar);
 
   useEffect(() => {
     let lastScrollY = window.scrollY;
@@ -44,27 +44,24 @@ export default function Navbar() {
       lastScrollY = current;
     };
 
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener('scroll', onScroll);
 
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
 
   return (
     <>
       <div
         className={cn(
-          "sticky top-0 z-50 bg-background transition-transform duration-300",
-          hiddenNavbar ? "-translate-y-full" : "translate-y-0",
-        )}>
+          'sticky top-0 z-50 bg-background transition-transform duration-300',
+          hiddenNavbar ? '-translate-y-full' : 'translate-y-0',
+        )}
+      >
         <nav className="flex justify-between items-center py-4 px-default z-20">
           <Logo />
           <div className="flex">
-            <Button variant="ghost" size="none" asChild>
-              <Link href={paths.account.index}>
-                <User className="h-5 p-3.5 box-content text-muted-foreground" />
-              </Link>
-            </Button>
+            <UserDropdown />
 
             <Button variant="ghost" size="none" asChild>
               <Link href={paths.checkout.cart}>

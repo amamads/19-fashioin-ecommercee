@@ -1,16 +1,23 @@
-import { Copyright } from "lucide-react";
-import Logo from "../atoms/Logo";
-import { BodyXs, CaptionSm } from "../atoms/Typography";
-import { Separator } from "../ui/separator";
-import { helpfulLinksData, productCategoriesData } from "./consts";
-import ContactInfo from "./ContactInfo";
-import FooterLinkGroup from "./FooterLinkGroup";
-import MemberShipForm from "./MemberShipForm";
-import SocialMedia from "./SocialMedia";
+import { Copyright } from 'lucide-react';
+import Logo from '../atoms/Logo';
+import { BodyXs, CaptionSm } from '../atoms/Typography';
+import { Separator } from '../ui/separator';
+import { helpfulLinksData, productCategoriesData } from './consts';
+import ContactInfo from './ContactInfo';
+import FooterLinkGroup from './FooterLinkGroup';
+import MemberShipForm from './MemberShipForm';
+import SocialMedia from './SocialMedia';
+import { PropsWithClassName } from '@/shared/types';
+import { cn } from '@/lib/utils';
 
-export default function Footer() {
+export default function Footer({ className }: PropsWithClassName) {
   return (
-    <footer className="bg-foreground col-flex px-default py-5 text-neutral-3">
+    <footer
+      className={cn(
+        'bg-foreground col-flex px-default py-5 text-neutral-3',
+        className,
+      )}
+    >
       <div className="col-flex gap-3">
         <Logo />
 
@@ -22,7 +29,7 @@ export default function Footer() {
 
         <MemberShipForm />
       </div>
-      
+
       <div className="mt-8 flex gap-13.75">
         <FooterLinkGroup
           title={helpfulLinksData.title}

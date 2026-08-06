@@ -21,8 +21,22 @@ enum Role {
   ADMIN
 }
 
+enum OrderStatus {
+  PENDING_PAYMENT
+  PAID
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum DeliveryMethod {
+  COURIER
+  IN_PERSON
+}
+
 model User {
-  id            String     @id
+  id            String     @id @default(cuid())
   name          String
   email         String     @unique
   emailVerified Boolean    @default(false)
@@ -34,6 +48,7 @@ model User {
   cart          Cart?
   addresses     Address[]
   wishlists     Wishlist[]
+  orders        Order[]
   createdAt     DateTime   @default(now())
   updatedAt     DateTime   @updatedAt
 
@@ -41,7 +56,7 @@ model User {
 }
 
 model Session {
-  id        String   @id
+  id        String   @id @default(cuid())
   token     String   @unique
   expiresAt DateTime
   ipAddress String?
@@ -56,7 +71,7 @@ model Session {
 }
 
 model Account {
-  id                    String    @id
+  id                    String    @id @default(cuid())
   accountId             String
   providerId            String
   userId                String
@@ -88,34 +103,25 @@ model Verification {
 }
 
 model Category {
-  id            String          @id @default(cuid())
+  id            String     @id @default(cuid())
   name          String
-  slug          String          @unique
-  order         Int?            @default(0)
+  slug          String     @unique
+  order         Int?       @default(0)
   imageUrl      String?
   products      Product[]
   parentId      String?
-  badges        CategoryBadge[]
-  parent        Category?       @relation("CategoryToSubCategory", fields: [parentId], references: [id], onDelete: Cascade)
-  subCategories Category[]      @relation("CategoryToSubCategory")
+  parent        Category?  @relation("CategoryToSubCategory", fields: [parentId], references: [id], onDelete: Cascade)
+  subCategories Category[] @relation("CategoryToSubCategory")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-}
-
-model CategoryBadge {
-  id    String @id @default(cuid())
-  title String
-
-  categoryId String
-  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
 }
 
 model Product {
   id               String              @id @default(cuid())
   name             String
   slug             String              @unique
-  shortDescription String?
+  shortDescription String
   description      String
   price            Int
   comparePrice     Int?
@@ -163,25 +169,28 @@ model Color {
   id        String           @id @default(cuid())
   name      String
   hex       String
+  slug      String
   variants  ProductVariant[]
   createdAt DateTime         @default(now())
   updatedAt DateTime         @updatedAt
 
   @@unique([name])
   @@unique([hex])
+  @@unique([slug])
 }
 
 model ProductVariant {
-  id        String     @id @default(cuid())
-  stock     Int        @default(0)
-  size      Size
-  productId String
-  product   Product    @relation(fields: [productId], references: [id], onDelete: Cascade)
-  colorId   String
-  color     Color      @relation(fields: [colorId], references: [id])
-  cartItems CartItem[]
-  createdAt DateTime   @default(now())
-  updatedAt DateTime   @updatedAt
+  id         String      @id @default(cuid())
+  stock      Int         @default(0)
+  size       Size
+  productId  String
+  product    Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  colorId    String
+  color      Color       @relation(fields: [colorId], references: [id])
+  cartItems  CartItem[]
+  orderItems OrderItem[]
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
 
   @@unique([productId, colorId, size])
   @@index([productId])
@@ -200,14 +209,13 @@ model Review {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@unique([userId, productId])
   @@index([userId])
   @@index([productId])
 }
 
 model Cart {
   id        String     @id @default(cuid())
-  userId    String?    @unique
+  userId    String     @unique
   user      User?      @relation(fields: [userId], references: [id], onDelete: Cascade)
   items     CartItem[]
   createdAt DateTime   @default(now())
@@ -240,13 +248,14 @@ model Address {
   province   String
   city       String
   address    String
-  postalCode String?
+  postalCode String
   isDefault  Boolean @default(false)
   userId     String
   user       User    @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  orders    Order[]
 
   @@index([userId])
 }
@@ -315,12 +324,14 @@ model Attribute {
 model AttributeValue {
   id          String             @id @default(cuid())
   value       String
+  slug        String
   attributeId String
   attribute   Attribute          @relation(fields: [attributeId], references: [id], onDelete: Cascade)
   products    ProductAttribute[]
   createdAt   DateTime           @default(now())
 
   @@unique([attributeId, value])
+  @@unique([attributeId, slug])
   @@index([attributeId])
 }
 
@@ -350,4 +361,49 @@ model Setting {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model Order {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  items OrderItem[]
+
+  deliveryMethod DeliveryMethod @default(COURIER)
+
+  addressId String?
+  address   Address? @relation(fields: [addressId], references: [id], onDelete: SetNull)
+
+  subtotal     Int
+  discount     Int @default(0)
+  shippingCost Int @default(0)
+  total        Int
+
+  status OrderStatus @default(PENDING_PAYMENT)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([addressId])
+  @@map("order")
+}
+
+model OrderItem {
+  id      String @id @default(cuid())
+  orderId String
+  order   Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  variantId String
+  variant   ProductVariant @relation(fields: [variantId], references: [id])
+
+  quantity Int
+  price    Int
+
+  createdAt DateTime @default(now())
+
+  @@index([orderId])
+  @@index([variantId])
+  @@map("order_item")
 }

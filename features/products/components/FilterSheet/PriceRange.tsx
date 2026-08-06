@@ -1,54 +1,79 @@
+'use client';
+
 import { Caption } from "@/shared/components/atoms/Typography";
-import { Button } from "@/shared/components/ui/button";
-import { ButtonGroup } from "@/shared/components/ui/button-group";
-import { Input } from "@/shared/components/ui/input";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/shared/components/ui/input-group";
 import { Slider } from "@/shared/components/ui/slider";
-import { useState } from "react";
 
-export default function PriceRange() {
-    const [minPrice, setMinPrice] = useState(1_000_000);
-    const [maxPrice, setMaxPrice] = useState(5_000_000);
+interface PriceRangeProps {
+  minPrice?: number;
+  maxPrice?: number;
+  onMinPriceChange: (value: number | undefined) => void;
+  onMaxPriceChange: (value: number | undefined) => void;
+  minLimit?: number;
+  maxLimit?: number;
+  step?: number;
+}
 
-    return (
-        <div className="pt-6">
-            <Slider
-                value={[minPrice, maxPrice]}
-                onValueChange={([min, max]) => {
-                    setMinPrice(min);
-                    setMaxPrice(max);
-                }}
-                max={10_000_000}
-                step={500_000}
-            />
+export default function PriceRange({
+  minPrice,
+  maxPrice,
+  onMinPriceChange,
+  onMaxPriceChange,
+  minLimit = 0,
+  maxLimit = 5_000_000,
+  step = 50_000,
+}: PriceRangeProps) {
+  const currentMin = minPrice ?? minLimit;
+  const currentMax = maxPrice ?? maxLimit;
 
-            <div className="flex items-center justify-between gap-2 mt-4">
-                <InputGroup className='w-40 rounded-sm flex px-3 h-10'>
-                    <InputGroupInput
-                        type="number"
-                        value={minPrice}
-                        onChange={(e) => setMinPrice(Number(e.target.value))}
-                        className=""
-                    />
-                    <InputGroupAddon align='inline-end' className='text-foreground font-normal p-0!'>
-                        تومان
-                    </InputGroupAddon>
-                </InputGroup>
+  const handleSliderChange = ([min, max]: number[]) => {
+    onMinPriceChange(min);
+    onMaxPriceChange(max);
+  };
 
-                <Caption>تا</Caption>
+  return (
+    <div className="pt-6">
+      <Slider
+        value={[currentMin, currentMax]}
+        onValueChange={handleSliderChange}
+        min={minLimit}
+        max={maxLimit}
+        step={step}
+      />
 
-                <InputGroup className='w-40 rounded-sm flex px-3 h-10'>
-                    <InputGroupInput
+      <div className="mt-4 flex items-center justify-between gap-2">
+        <InputGroup className="h-10 w-40 flex px-3 rounded-sm">
+          <InputGroupInput
+            type="number"
+            value={minPrice ?? ''}
+            onChange={(e) => {
+              const val = e.target.value ? Number(e.target.value) : undefined;
+              onMinPriceChange(val);
+            }}
+            placeholder={minLimit.toLocaleString('fa-IR')}
+          />
+          <InputGroupAddon align="inline-end" className="p-0! font-normal text-foreground">
+            تومان
+          </InputGroupAddon>
+        </InputGroup>
 
-                        type="number"
-                        value={maxPrice}
-                        onChange={(e) => setMaxPrice(Number(e.target.value))}
-                    />
-                    <InputGroupAddon align='inline-end' className='text-foreground font-normal p-0!'>
-                        تومان
-                    </InputGroupAddon>
-                </InputGroup>
-            </div>
-        </div>
-    );
+        <Caption>تا</Caption>
+
+        <InputGroup className="h-10 w-40 flex px-3 rounded-sm">
+          <InputGroupInput
+            type="number"
+            value={maxPrice ?? ''}
+            onChange={(e) => {
+              const val = e.target.value ? Number(e.target.value) : undefined;
+              onMaxPriceChange(val);
+            }}
+            placeholder={maxLimit.toLocaleString('fa-IR')}
+          />
+          <InputGroupAddon align="inline-end" className="p-0! font-normal text-foreground">
+            تومان
+          </InputGroupAddon>
+        </InputGroup>
+      </div>
+    </div>
+  );
 }

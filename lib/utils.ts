@@ -14,5 +14,13 @@ export const generateNumbers = (length: number) => Array.from({ length }, (_, i)
 export const DiscountCalculation = (price: number, comparePrice: number) =>
   price !== comparePrice ? Math.round(100 - ((price * 100) / comparePrice)) : null;
 
-// export function DiscountCalculation(price: number, comparePrice: number) {
-//   if (price !== comparePrice)  Math.round(100 - ((price * 100) / comparePrice));
+
+export const sortByOrder = <T extends { order: number }>(arr: T[]) => arr.sort((a, b) => a.order - b.order)
+
+
+export function averageNums(nums: number[]): number {
+  if (nums.length === 0) return 0;
+
+  const total = nums.reduce((sum, current) => sum + current, 0);
+  return total / nums.length;
+};
