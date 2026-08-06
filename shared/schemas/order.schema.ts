@@ -18,7 +18,7 @@ export const orderSchema = z.object({
 export type OrderSchemaType = z.infer<typeof orderSchema>;
 
 export const orderFromDefaultValues: OrderSchemaType = {
-  deliveryMethod: 'IN_PERSON',
+  deliveryMethod: 'COURIER',
   addressId: '',
   deliveryDate: new Date(),
   deliveryTimeSlot: '',

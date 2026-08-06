@@ -3,6 +3,7 @@
 import { StoreCartItemType } from '@/shared/types/store';
 import db from '..';
 import { CartItemParams } from '@/shared/types/db';
+import getAuth from '@/shared/services/auth.service';
 
 export const getOrCreateCart = async (userId: string) =>
   await db.cart.upsert({
@@ -99,4 +100,15 @@ export const syncCartWithDb = async (
   } catch {
     return { success: false, message: 'خطا در همگام‌سازی سبد خرید' };
   }
+};
+
+export const deleteCartItems = async () => {
+  const { user } = await getAuth();
+  await db.cartItem.deleteMany({
+    where: {
+      cart: {
+        userId: user?.id,
+      },
+    },
+  });
 };

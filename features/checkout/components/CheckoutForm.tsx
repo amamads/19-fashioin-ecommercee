@@ -1,6 +1,7 @@
 'use client';
 
 import { Address } from '@/generated/prisma/client';
+import { createOrderAction } from '@/actions/order.action';
 import {
   orderFromDefaultValues,
   orderSchema,
@@ -9,6 +10,12 @@ import {
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useRouter } from 'next/navigation';
 import { Controller, FormProvider, useForm } from 'react-hook-form';
+import {
+  selectCartPostPrice,
+  selectClearStoreCart,
+  selectMergedCartItems,
+  useCartStore,
+} from '@/shared/stores/cart.store';
 import AddressesList from './AddressesList';
 import CartPaymentDetails from './CartPaymentDetails';
 import CheckoutPagesFooter from './CeckoutPagesFooter';
@@ -17,6 +24,7 @@ import OrderNote from './OrderNote';
 import RadioGroupWidhTitle from './RadioGroupWidhTitle';
 import SharedCheckoutHead from './SharedCheckoutHead';
 import Stepper from './Stepper';
+import paths from '@/shared/paths';
 
 const orederMethodItems = [
   {
@@ -37,8 +45,37 @@ export default function CheckoutForm({ addresses }: { addresses: Address[] }) {
     defaultValues: orderFromDefaultValues,
   });
 
+  const cartItems = useCartStore(selectMergedCartItems);
+  const postPrice = useCartStore(selectCartPostPrice);
+  const clearCart = useCartStore(selectClearStoreCart);
+
   const onSubmit = async (data: OrderSchemaType) => {
-    console.log(data);
+    const items = cartItems.map((item) => ({
+      variantId: item.id,
+      quantity: item.quantity,
+      price: item.product.price,
+    }));
+
+    const result = await createOrderAction(data, items, postPrice);
+    const hasErrors = Object.keys(result.errors ?? {}).length > 0;
+
+    if (hasErrors) {
+      if (result.errors?._form) {
+        methods.setError('root', { message: result.errors._form[0] });
+      }
+
+      for (const [key, messages] of Object.entries(result.errors ?? {})) {
+        if (messages && messages.length > 0) {
+          methods.setError(key as keyof OrderSchemaType, {
+            message: messages[0],
+          });
+        }
+      }
+      return;
+    }
+
+    // clearCart();
+    router.push(paths.checkout.payment);
   };
 
   return (
@@ -55,7 +92,6 @@ export default function CheckoutForm({ addresses }: { addresses: Address[] }) {
           render={({ field }) => (
             <RadioGroupWidhTitle
               title="روش تحویل سفارش"
-              // name="deliveryMethod"
               values={orederMethodItems}
               {...field}
             />
@@ -65,20 +101,13 @@ export default function CheckoutForm({ addresses }: { addresses: Address[] }) {
           name="addressId"
           control={methods.control}
           render={({ field }) => (
-            <AddressesList
-              addresses={addresses}
-              // name="addressId"
-              {...field}
-            />
+            <AddressesList addresses={addresses} {...field} />
           )}
         />
         <DeliveryTime />
         <OrderNote />
         <CartPaymentDetails />
-        <CheckoutPagesFooter
-          btnLabel="تایید و ادامه"
-          type="submit"
-        />
+        <CheckoutPagesFooter btnLabel="تایید و ادامه" type="submit" />
       </form>
     </FormProvider>
   );

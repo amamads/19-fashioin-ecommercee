@@ -21,15 +21,13 @@ export default function PaymentPage() {
     <div className="space-y-4">
       <SharedCheckoutHead title="پرداخت" />
       <Stepper step={3} />
-      <GiftCard />
-      <RadioGroupWidhTitle title="روش پرداخت" values={radioGroupValues} />
+      {/* <GiftCard /> */}
+      {/* <RadioGroupWidhTitle title="روش پرداخت" values={radioGroupValues} /> */}
 
       <CartPaymentDetails />
-      <CheckoutPagesFooter route={paths.home} btnLabel="پرداخت"/>
+      <CheckoutPagesFooter btnLabel="پرداخت"/>
       {/* <CartFooter /> */}
       {/* <DisplayLg className="">پرداخت</DisplayLg> */}
-      {/* - payment section
-		- orders summary */}
     </div>
   );
 }

@@ -1,6 +1,22 @@
-export async function createAddressAction(
-  data: AddressSchemaOutputType,
-): Promise<AddressFormState> {
+import { upsertOrder } from '@/db/mutations/order.mutation';
+import { OrderSchemaType } from '@/shared/schemas/order.schema';
+import getAuth from '@/shared/services/auth.service';
+import { ToFormState } from '@/shared/types';
+import { isRedirectError } from 'next/dist/client/components/redirect-error';
+
+type OrderFormState = ToFormState<OrderSchemaType>;
+
+type OrderItemInput = {
+  variantId: string;
+  quantity: number;
+  price: number;
+};
+
+export async function createOrderAction(
+  data: OrderSchemaType,
+  cartItems: OrderItemInput[],
+  postPrice: number,
+): Promise<OrderFormState> {
   try {
     const { user } = await getAuth();
 
@@ -12,21 +28,31 @@ export async function createAddressAction(
         values: data,
       };
 
-    await createAddress({ ...data, userId: user.id });
+    const subtotal = cartItems.reduce(
+      (sum, item) => sum + item.price * item.quantity,
+      0,
+    );
+
+    const total = subtotal + postPrice;
+
+    await upsertOrder({
+      ...data,
+      userId: user.id,
+      items: cartItems,
+      subtotal,
+      total,
+    });
   } catch (err) {
     if (isRedirectError(err)) {
       throw err;
     }
 
-    console.error('Create Address Error:', err);
-
     return {
-      errors: { _form: ['خطا در ثبت آدرس. لطفاً دوباره تلاش کنید.'] },
+      errors: { _form: ['خطا در ثبت سفارش. لطفاً دوباره تلاش کنید.'] },
       values: data,
     };
   }
 
-  updateTag('addresses');
   return {
     errors: {},
   };

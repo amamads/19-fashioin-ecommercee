@@ -17,8 +17,8 @@ export default function AddressesList({
 }: {
   addresses: Address[];
   name: string;
-  value?: string;
-  onChange?: (val: string) => void;
+  value: string;
+  onChange: (val: string) => void;
 }) {
   const [openDialog, setOpenDialog] = useState(false);
 

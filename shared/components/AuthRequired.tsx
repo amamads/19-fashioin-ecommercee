@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { H1, H2 } from './atoms/Typography';
-import { Button } from './ui/button';
 import paths from '../paths';
+import { H1 } from './atoms/Typography';
+import { Button } from './ui/button';
 
 export default function AuthRequired() {
   return (

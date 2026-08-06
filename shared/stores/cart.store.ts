@@ -13,6 +13,7 @@ import {
   CartItemWithVariantDetails,
   ProductsVariantDetails,
 } from '../types/db';
+import { deleteCartItems } from '@/db/mutations/cart.mutation';
 
 type CartStoreState = {
   items: StoreCartItemType[];
@@ -190,7 +191,14 @@ export const useCartStore = create<CartStoreState>()(
         }
       },
 
-      clearStoreCart: () => set({ items: [], dbCartItems: [] }),
+      clearStoreCart: async () => {
+        set({ items: [], dbCartItems: [], mergedCartItems: [] });
+
+        const { userIsLoggedIn } = get();
+        if (!userIsLoggedIn) return;
+
+        await deleteCartItems();
+      },
     }),
     {
       name: 'cart-store',
