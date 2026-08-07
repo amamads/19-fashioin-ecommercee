@@ -16,7 +16,7 @@ export default function RootLayout({
   return (
     <main>
       <Navbar />
-      <LayoutContainer>{children}</LayoutContainer>
+      <LayoutContainer className='pt-8 pb-6'>{children}</LayoutContainer>
       <Footer className="max-md:hidden" />
     </main>
   );

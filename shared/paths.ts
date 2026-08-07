@@ -5,6 +5,11 @@ const paths = {
   home: '/',
   account: {
     index: '/account',
+    addresses: '/account/addresses',
+    favorites: '/account/favorites',
+    orders: '/account/orders',
+    profile: '/account/profile',
+    user: '/account/user',
   },
   checkout: {
     cart: '/cart',

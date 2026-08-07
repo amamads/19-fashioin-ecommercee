@@ -1,64 +1,34 @@
-'use client';
-
-import Addresses from '@/features/account/components/Addresses';
-import Favorites from '@/features/account/components/Favorites';
-import LogoutTab from '@/features/account/components/LogoutTab';
-import Orders from '@/features/account/components/Orders';
-import Profile from '@/features/account/components/Profile';
+import LogoutBtn from '@/features/account/components/LogoutBtn';
 import UserBox from '@/features/account/components/UserBox';
-import {
-  Heart,
-  LogOut,
-  LucideIcon,
-  MapPin,
-  NotebookPen,
-  User,
-} from 'lucide-react';
-import { ReactNode } from 'react';
+import { accountTabs } from '@/features/account/consts';
+import { Button } from '@/shared/components/ui/button';
+import { Card } from '@/shared/components/ui/card';
+import { Separator } from '@/shared/components/ui/separator';
+import Link from 'next/link';
+import React from 'react';
 
 export default function AccountPage() {
-  // const {user} = await getAuth();
-  // console.log(user);
-  const tabs: {
-    id: string;
-    title: string;
-    value: string;
-    icon: LucideIcon;
-    tag: ReactNode;
-  }[] = [
-    {
-      id: 'tab-profile',
-      title: 'حساب کاربری',
-      icon: User,
-      value: 'profile',
-      tag: <Profile />,
-    },
-    {
-      id: 'tab-orders',
-      title: 'پیگیری سفارشات',
-      icon: NotebookPen,
-      value: 'orders',
-      tag: <Orders />,
-    },
-    {
-      id: 'tab-favorites',
-      title: 'علاقه مندی ها',
-      icon: Heart,
-      value: 'favorites',
-      tag: <Favorites />,
-    },
-    {
-      id: 'tab-addresses',
-      title: 'آدرس های من',
-      icon: MapPin,
-      value: 'addresses',
-      tag: <Addresses />,
-    }
-  ];
   return (
-    <div>
+    <div className="space-y-4">
       <UserBox />
-      {/* - userbox and tabs - account - order tracking - favorite - exit */}
+      <Card className="py-2 px-4 gap-2">
+        {accountTabs.map(({ href, title, icon: Icon, id }) => (
+          <React.Fragment key={id}>
+            <Link href={href}>
+              <Button
+                variant="link"
+                className="text-neutral-11 pr-4 space-x-2"
+                size="icon"
+              >
+                <Icon />
+                <span>{title}</span>
+              </Button>
+            </Link>
+            <Separator />
+          </React.Fragment>
+        ))}
+        <LogoutBtn />
+      </Card>
     </div>
   );
 }
