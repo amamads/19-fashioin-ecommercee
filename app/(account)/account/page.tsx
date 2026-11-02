@@ -9,7 +9,7 @@ import React from 'react';
 
 export default function AccountPage() {
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 h-full">
       <UserBox />
       <Card className="py-2 px-4 gap-2">
         {accountTabs.map(({ href, title, icon: Icon, id }) => (
@@ -17,10 +17,10 @@ export default function AccountPage() {
             <Link href={href}>
               <Button
                 variant="link"
-                className="text-neutral-11 pr-4 space-x-2"
+                className="text-neutral-11 pr-4 space-x-2 text-sm"
                 size="icon"
               >
-                <Icon />
+                <Icon className='text-neutral-9 size-5'/>
                 <span>{title}</span>
               </Button>
             </Link>

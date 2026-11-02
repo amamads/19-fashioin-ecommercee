@@ -53,7 +53,7 @@ export default function Login() {
         },
         onSuccess() {
           toast.success("خوش آمدید! ورود با موفقیت انجام شد.");
-          router.replace(paths.home);
+          router.replace(paths.account.index);
           onUserAuthenticated();
         },
       },

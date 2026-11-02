@@ -15,11 +15,11 @@ export default function LogoutBtn() {
     <div>
       <Button
         variant="link"
-        className="text-destructive-tint-4 pr-4 space-x-2"
+        className="text-destructive-tint-4 pr-4 space-x-2 text-sm"
         size="icon"
         onClick={logoutFn}
       >
-        <LogOutIcon />
+        <LogOutIcon className="size-5" />
         <span>خروج</span>
       </Button>
     </div>

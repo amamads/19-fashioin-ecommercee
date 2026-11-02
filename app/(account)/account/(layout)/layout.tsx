@@ -1,3 +1,5 @@
+import SharedAccountHead from '@/features/account/components/SharedAccountHead';
+import { Button } from '@/shared/components/ui/button';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -11,9 +13,12 @@ export default function accountPagesLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <main>
-      <p>test</p>
-      {children}
+    <main className="col-flex justify-between h-full">
+      <SharedAccountHead />
+      <div className="flex-1">{children}</div>
+      <div className="absolute bottom-4 right-0 left-0 flex-center px-default">
+        <Button className="w-full">برو به صفحه اصلی</Button>
+      </div>
     </main>
   );
 }

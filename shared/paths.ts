@@ -29,3 +29,4 @@ const paths = {
 } as const;
 
 export default paths;
+

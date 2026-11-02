@@ -60,7 +60,7 @@ export default function Register() {
         },
         onSuccess: () => {
           toast.success('ثبت‌نام شما با موفقیت انجام شد.');
-          router.replace(paths.home);
+          router.replace(paths.account.index);
           onUserAuthenticated();
         },
       },
