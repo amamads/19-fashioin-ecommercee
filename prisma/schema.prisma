@@ -102,19 +102,46 @@ model Verification {
   @@map("verification")
 }
 
+// model Category {
+//   id            String     @id @default(cuid())
+//   name          String
+//   slug          String     @unique
+//   order         Int?       @default(0)
+//   imageUrl      String?
+//   products      Product[]
+//   parentId      String?
+//   parent        Category?  @relation("CategoryToSubCategory", fields: [parentId], references: [id], onDelete: Cascade)
+//   subCategories Category[] @relation("CategoryToSubCategory")
+
+//   createdAt DateTime @default(now())
+//   updatedAt DateTime @updatedAt
+// }
 model Category {
-  id            String     @id @default(cuid())
-  name          String
-  slug          String     @unique
-  order         Int?       @default(0)
-  imageUrl      String?
-  products      Product[]
+  id       String  @id @default(cuid())
+  name     String
+  slug     String  @unique
+  order    Int?    @default(0)
+  imageUrl String?
+
+  products Product[]
+  badges   Badge[]
+
   parentId      String?
   parent        Category?  @relation("CategoryToSubCategory", fields: [parentId], references: [id], onDelete: Cascade)
   subCategories Category[] @relation("CategoryToSubCategory")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model Badge {
+  id         String   @id @default(cuid())
+  name       String
+  color      String?
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
 }
 
 model Product {
@@ -398,8 +425,8 @@ model OrderItem {
   variantId String
   variant   ProductVariant @relation(fields: [variantId], references: [id])
 
-  quantity Int
-  price    Int
+  quantity     Int
+  price        Int
 
   createdAt DateTime @default(now())
 
@@ -407,3 +434,4 @@ model OrderItem {
   @@index([variantId])
   @@map("order_item")
 }
+  

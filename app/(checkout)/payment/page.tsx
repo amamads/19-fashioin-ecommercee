@@ -1,34 +1,33 @@
-import CartPaymentDetails from "@/features/checkout/components/CartPaymentDetails";
-import CheckoutPagesFooter from "@/features/checkout/components/CeckoutPagesFooter";
-import GiftCard from "@/features/checkout/components/GiftCard";
-import RadioGroupWidhTitle from "@/features/checkout/components/RadioGroupWidhTitle";
-import SharedCheckoutHead from "@/features/checkout/components/SharedCheckoutHead";
-import Stepper from "@/features/checkout/components/Stepper";
-import paths from "@/shared/paths";
+import { fetchOrderById } from '@/db/queries/order.query';
+import CartPaymentDetails from '@/features/checkout/components/CartPaymentDetails';
+import CheckoutPagesFooter from '@/features/checkout/components/CheckoutPagesFooter';
+import SharedCheckoutHead from '@/features/checkout/components/SharedCheckoutHead';
+import Stepper from '@/features/checkout/components/Stepper';
+import { H1 } from '@/shared/components/atoms/Typography';
 
-export default function PaymentPage() {
-  const radioGroupValues = [
-    {
-      value: "net-payment",
-      label: "پرداخت اینترنتی",
-    },
-    {
-      value: "in-store",
-      label: "پرداخت در محل فروشگاه",
-    },
-  ];
+export default async function PaymentPage({
+  searchParams,
+}: {
+  searchParams: { orderId?: string };
+}) {
+  const params = await searchParams;
+  const orderId = params.orderId;
+
+  if (!orderId) return <H1>این صفحه وجود ندارد</H1>;
+
+  const order = await fetchOrderById(orderId);
+
+  if (!order) return <H1>این صفحه وجود ندارد</H1>;
+
   return (
     <div className="space-y-4">
       <SharedCheckoutHead title="پرداخت" />
       <Stepper step={3} />
       {/* <GiftCard /> */}
-      {/* <RadioGroupWidhTitle title="روش پرداخت" values={radioGroupValues} /> */}
+      {/* <RadioGroupWidhTitle name='a' title="روش پرداخت" values={radioGroupValues} /> */}
 
-      <CartPaymentDetails />
-      <CheckoutPagesFooter btnLabel="پرداخت"/>
-      {/* <CartFooter /> */}
-      {/* <DisplayLg className="">پرداخت</DisplayLg> */}
+      <CartPaymentDetails order={order} />
+      <CheckoutPagesFooter btnLabel="پرداخت" />
     </div>
   );
 }
-

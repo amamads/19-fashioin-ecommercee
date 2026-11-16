@@ -26,7 +26,6 @@ export default function AddressesList({
     <div className="space-y-4">
       <div className="flex justify-between items-center">
         <H5>لیست آدرس ها</H5>
-
         {addresses.length !== 0 && (
           <Button
             onClick={() => setOpenDialog((i) => !i)}

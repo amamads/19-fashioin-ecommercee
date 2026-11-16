@@ -13,7 +13,7 @@ export default function SelectProvince({
   value,
   onChange,
 }: {
-  value: AddressSchemaType['province'] | null;
+  value: AddressSchemaType['province'] | undefined;
   onChange: (value: AddressSchemaType['province']) => void;
 }) {
   return (
@@ -22,10 +22,9 @@ export default function SelectProvince({
           const provinceObj = provinces.filter(
             (province) => province.id === Number(e),
           )[0];
-          console.log(provinceObj);
-          onChange(provinceObj);
+          if (provinceObj) onChange(provinceObj);
         }}
-        value={value?.id.toString() ?? ''}
+        value={value?.id?.toString() ?? ''}
       >
         <SelectTrigger>
           <SelectValue placeholder="استان خودرا انتخاب کنید" />

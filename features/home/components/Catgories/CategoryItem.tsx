@@ -22,7 +22,7 @@ export default function CategoryItem({
       <div className="absolute z-10 bottom-2 right-2 space-y-1">
         <H5>{name}</H5>
         <div className="space-x-1">
-          {badges.map(({ title, id }) => (
+          {/* {badges.map(({ title, id }) => (
             <Badge
               key={id}
               variant="outline"
@@ -31,7 +31,7 @@ export default function CategoryItem({
               <span className="z-10 text-background font-light">{title}</span>
               <div className="absolute inset-0 bg-background/15 backdrop-blur-lg" />
             </Badge>
-          ))}
+          ))} */}
         </div>
       </div>
     </div>

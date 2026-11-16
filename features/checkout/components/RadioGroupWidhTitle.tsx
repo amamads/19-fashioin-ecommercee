@@ -27,8 +27,8 @@ export default function RadioGroupWidhTitle({
   const currentValue = value ?? internalValue;
   const handleChange = onChange ?? setInternalValue;
   const fieldError = errors[name];
-  console.log(currentValue);
-  console.log(values);
+  // console.log(currentValue);
+  // console.log(values);
 
   return (
     <div className="space-y-4">

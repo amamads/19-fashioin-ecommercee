@@ -3,23 +3,23 @@
 import { cn } from '@/lib/utils';
 import { BodyXs, CaptionSm, H5 } from '@/shared/components/atoms/Typography';
 import { Separator } from '@/shared/components/ui/separator';
-import {
-  selectCartFinalPrice,
-  selectCartPostPrice,
-  selectItemsQuantityCount,
-  selectItemsSumDiscountPrice,
-  selectItemsSumPrice,
-  selectMergedCartItems,
-  useCartStore,
-} from '@/shared/stores/cart.store';
+import { useCartStore, selectCartPostPrice } from '@/shared/stores/cart.store';
+import { OrderWithItems } from '@/shared/types/db';
 import { OctagonAlert } from 'lucide-react';
 
-export default function CartPaymentDetails() {
-  const productsCount = useCartStore(selectItemsQuantityCount);
-  const sumPrice = useCartStore(selectItemsSumPrice);
-  const sumDiscount = useCartStore(selectItemsSumDiscountPrice);
-  const postPice = useCartStore(selectCartPostPrice)
-  const sumAllPrice = useCartStore(selectCartFinalPrice)
+export default function CartPaymentDetails({
+  order,
+}: {
+  order: OrderWithItems;
+}) {
+  const productsCount = order.items.reduce(
+    (total, current) => total + current.quantity,
+    0,
+  );
+  const sumPrice = order.subtotal;
+  const sumDiscount = order.total - order.subtotal;
+  const postPice = useCartStore(selectCartPostPrice);
+  const sumAllPrice = sumPrice + postPice;
 
   const items = [
     {

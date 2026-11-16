@@ -41,3 +41,6 @@ export const upsertOrder = async ({
       items: true,
     },
   });
+
+export const deleteOrderById = async (id: string) =>
+  await db.order.delete({ where: { id } });

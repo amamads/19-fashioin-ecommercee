@@ -14,7 +14,8 @@ const paths = {
   checkout: {
     cart: '/cart',
     checkout: '/checkout',
-    payment: '/payment',
+    payment: (orderId: string) => `/payment?orderId=${orderId}`,
+    // payment: '/payment',
   },
   store: {
     products: '/products',

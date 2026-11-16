@@ -17,14 +17,15 @@ import {
   useCartStore,
 } from '@/shared/stores/cart.store';
 import AddressesList from './AddressesList';
-import CartPaymentDetails from './CartPaymentDetails';
-import CheckoutPagesFooter from './CeckoutPagesFooter';
+import CheckoutItemsDetails from './CheckoutItemsDetails';
+import CheckoutPagesFooter from './CheckoutPagesFooter';
 import DeliveryTime from './DeliveryTime';
 import OrderNote from './OrderNote';
 import RadioGroupWidhTitle from './RadioGroupWidhTitle';
 import SharedCheckoutHead from './SharedCheckoutHead';
 import Stepper from './Stepper';
 import paths from '@/shared/paths';
+import { FieldError } from '@/shared/components/ui/field';
 
 const orederMethodItems = [
   {
@@ -74,8 +75,9 @@ export default function CheckoutForm({ addresses }: { addresses: Address[] }) {
       return;
     }
 
-    // clearCart();
-    router.push(paths.checkout.payment);
+    clearCart();
+    console.log('object');
+    router.push(paths.checkout.payment(String(result.order?.id)));
   };
 
   return (
@@ -106,8 +108,16 @@ export default function CheckoutForm({ addresses }: { addresses: Address[] }) {
         />
         <DeliveryTime />
         <OrderNote />
-        <CartPaymentDetails />
-        <CheckoutPagesFooter btnLabel="تایید و ادامه" type="submit" />
+        <CheckoutItemsDetails />
+        <CheckoutPagesFooter
+          btnLabel="ثبت سفارش"
+          type="submit"
+          btnDisabled={methods.formState.isSubmitting}
+        />
+
+        {methods.formState.errors.root && (
+          <FieldError errors={[methods.formState.errors.root]} />
+        )}
       </form>
     </FormProvider>
   );
