@@ -14,17 +14,18 @@ export const fetchWishlistItemByUserId = async (
     select: { id: true },
   });
 
-export const fetchWishlistItemsByUserId = unstable_cache(
-  async (userId: string) =>
-    await db.wishlist.findMany({
-      where: { userId },
-      include: {
-        product: {
-          include: productIncludeAllRelations,
+export const fetchWishlistItemsByUserId = async (userId: string) =>
+  unstable_cache(
+    async () =>
+      await db.wishlist.findMany({
+        where: { userId },
+        include: {
+          product: {
+            include: productIncludeAllRelations,
+          },
         },
-      },
-      orderBy: { createdAt: 'desc' },
-    }),
-  ['user-wishlist'],
-  { tags: [cacheTags.wishList] },
-);
+        orderBy: { createdAt: 'desc' },
+      }),
+    ['user-wishlist', userId],
+    { tags: [cacheTags.wishList] },
+  )();

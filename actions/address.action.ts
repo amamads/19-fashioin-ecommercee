@@ -41,7 +41,7 @@ export async function createAddressAction(
     };
   }
 
-  updateTag('addresses');
+  updateTag(cacheTags.addresses);
   return {
     errors: {},
   };

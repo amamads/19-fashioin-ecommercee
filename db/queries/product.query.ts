@@ -5,7 +5,6 @@ import { Size } from '@/generated/prisma/client';
 import db from '..';
 import { productIncludeAllRelations } from '../includes';
 
-
 export const fetchProducts = async () =>
   await db.product.findMany({
     include: productIncludeAllRelations,
@@ -13,6 +12,29 @@ export const fetchProducts = async () =>
       createdAt: 'asc',
     },
   });
+
+export const searchProducts = async (query: string, take = 10) => {
+  const where = {
+    isPublished: true,
+    OR: [
+      { name: { contains: query } },
+      { shortDescription: { contains: query } },
+      { description: { contains: query } },
+    ],
+  };
+
+  const [products, total] = await Promise.all([
+    db.product.findMany({
+      where,
+      take,
+      include: productIncludeAllRelations,
+      orderBy: { createdAt: 'desc' },
+    }),
+    db.product.count({ where }),
+  ]);
+
+  return { products, total };
+};
 
 export const fetchProductsByProductSlug = async (slug: string) =>
   await db.product.findMany({
@@ -32,13 +54,33 @@ export const fetchProductsByCategoryId = async (categoryId: string) =>
     },
   });
 
-
 export const fetchProductBySlug = async (slug: string) =>
-  await db.product.findFirst({ where: { slug }, include: productIncludeAllRelations });
+  await db.product.findFirst({
+    where: { slug },
+    include: productIncludeAllRelations,
+  });
+
+export const fetchPopularProducts = async (take = 8) =>
+  await db.product.findMany({
+    where: { isPublished: true },
+    orderBy: [
+      { reviews: { _count: 'desc' } },
+      { createdAt: 'desc' },
+    ],
+    take,
+    include: productIncludeAllRelations,
+  });
 
 export async function fetchFilteredProducts(filters: ProductFiltersType) {
   return await db.product.findMany({
     where: {
+      // *______ search ______*
+      ...(filters.search
+        ? {
+            name: { contains: filters.search },
+          }
+        : {}),
+
       // *______ category ______*
       ...(filters.categoryId && {
         OR: [
@@ -122,7 +164,9 @@ export async function fetchFilteredProducts(filters: ProductFiltersType) {
           }
         : {}),
     },
+
     orderBy: filters.sort,
+    take: filters.take,
     include: productIncludeAllRelations,
   });
 }

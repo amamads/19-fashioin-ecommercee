@@ -231,13 +231,12 @@ export const selectItemsSumPrice = (s: CartStoreState) =>
     0,
   );
 export const selectItemsSumDiscountPrice = (s: CartStoreState) =>
-  s.mergedCartItems.reduce(
-    (total, { product }) =>
-      product.comparePrice
-        ? total + product.comparePrice - product.price
-        : total + product.price,
-    0,
-  );
+  s.mergedCartItems.reduce((total, { product, quantity }) => {
+    if (product.comparePrice && product.comparePrice > product.price) {
+      return total + (product.comparePrice - product.price) * quantity;
+    }
+    return total;
+  }, 0);
 export const selectCartFinalPrice = (s: CartStoreState) =>
   s.mergedCartItems.reduce(
     (total, current) => total + current.product.price * current.quantity,

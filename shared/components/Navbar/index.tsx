@@ -14,6 +14,7 @@ import {
 } from '@/shared/stores/navbar.store';
 import { MenuIcon, Search, ShoppingCart } from 'lucide-react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 import Logo from '../atoms/Logo';
 import { Button } from '../ui/button';
@@ -24,6 +25,7 @@ import SearchMenu from './SearchMenu';
 import UserDropdown from './UserDropdown';
 
 export default function Navbar() {
+  const pathname = usePathname();
   const searchMenuOpen = useNavbarStore(selectSearchMenuOpen);
   const mainMenuOpen = useNavbarStore(selectMainMenuOpen);
   const hiddenNavbar = useNavbarStore(selectHiddenNavbar);
@@ -31,6 +33,10 @@ export default function Navbar() {
   const closeMenus = useNavbarStore(selectCloseMenus);
   const toggleSearchMenuOpen = useNavbarStore(selectToggleSearchMenuOpen);
   const setHiddenNavbar = useNavbarStore(selectSetHiddenNavbar);
+
+  useEffect(() => {
+    closeMenus();
+  }, [pathname, closeMenus]);
 
   useEffect(() => {
     let lastScrollY = window.scrollY;

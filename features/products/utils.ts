@@ -24,9 +24,13 @@ export function orderCondition(
 export const getProductFilters = ({
   categoryId,
   resolvedSearchParams,
+  search,
+  take,
 }: {
   categoryId: string | undefined;
   resolvedSearchParams: { [key: string]: string | string[] | undefined };
+  search?: string;
+  take?: number;
 }) => ({
   categoryId,
   colors:
@@ -59,4 +63,6 @@ export const getProductFilters = ({
     typeof resolvedSearchParams.sort === 'string'
       ? orderCondition(resolvedSearchParams.sort)
       : undefined,
+  search,
+  take,
 });

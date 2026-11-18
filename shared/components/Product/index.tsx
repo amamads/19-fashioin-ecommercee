@@ -1,3 +1,5 @@
+'use client';
+
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -9,7 +11,7 @@ import ColoredSquare from '../ColoredSquare';
 import { Badge } from '../ui/badge';
 import WishListBtn from './WishListBtn';
 
-export default async function Product({
+export default function Product({
   className,
   product,
   isInWishList,
@@ -22,10 +24,7 @@ export default async function Product({
 
   const mainImage = images.find((img) => img.order === 1);
   return (
-    <Link
-      href={paths.store.productShow(slug)}
-      className={cn(className, 'space-y-2.5 text-right')}
-    >
+    <div className={cn(className, 'space-y-2.5 text-right')}>
       <div className="relative w-42 min-h-60">
         <Image
           src={mainImage?.url || '/images/placeholder.png'}
@@ -35,7 +34,7 @@ export default async function Product({
         />
         <WishListBtn productId={id} isInWishList={isInWishList} />
       </div>
-      <div className="space-y-2.5">
+      <Link href={paths.store.productShow(slug)} className="space-y-2.5">
         <BodySm>{name}</BodySm>
         <div className="flex gap-1">
           {variants.map(({ color: { hex } }, i) => (
@@ -57,7 +56,7 @@ export default async function Product({
             <span>تومان</span>
           </BodySm>
         </div>
-      </div>
-    </Link>
+      </Link>
+    </div>
   );
 }

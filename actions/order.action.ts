@@ -1,3 +1,5 @@
+'use server';
+
 import { upsertOrder } from '@/db/mutations/order.mutation';
 import { Order } from '@/generated/prisma/client';
 import { OrderSchemaType } from '@/shared/schemas/order.schema';
@@ -54,7 +56,7 @@ export async function createOrderAction(
       throw err;
     }
 
-    console.log(err);
+    console.error(err);
 
     return {
       errors: { _form: ['خطا در ثبت سفارش. لطفاً دوباره تلاش کنید.'] },

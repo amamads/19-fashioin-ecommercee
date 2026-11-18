@@ -76,14 +76,13 @@ export default function CheckoutForm({ addresses }: { addresses: Address[] }) {
     }
 
     clearCart();
-    console.log('object');
     router.push(paths.checkout.payment(String(result.order?.id)));
   };
 
   return (
     <FormProvider {...methods}>
       <form
-        onSubmit={methods.handleSubmit(onSubmit, (c) => console.log(c))}
+        onSubmit={methods.handleSubmit(onSubmit)}
         className="space-y-8"
       >
         <SharedCheckoutHead title="تکمیل اطلاعات" />

@@ -1,16 +1,11 @@
-'use server';
-
 import { fetchAddressesByUserId } from '@/db/queries/address.query';
 import AddAddressBtn from '@/features/account/components/AddAddressBtn';
 import SharedAccountHead from '@/features/account/components/SharedAccountHead';
 import AddressBox from '@/shared/components/AddressBox';
 import { BodyXs } from '@/shared/components/atoms/Typography';
-import { Button } from '@/shared/components/ui/button';
 import { Card } from '@/shared/components/ui/card';
 import paths from '@/shared/paths';
 import getAuth from '@/shared/services/auth.service';
-import { PlusCircle } from 'lucide-react';
-import Link from 'next/link';
 import { redirect } from 'next/navigation';
 
 export default async function AddressesPage() {

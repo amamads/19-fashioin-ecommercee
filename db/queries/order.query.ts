@@ -2,14 +2,15 @@
 
 import db from '..';
 
-export const fetchOrderById = async (orderId: string) =>
+export const fetchOrderById = async (orderId: string, userId?: string) =>
   await db.order.findFirst({
-    where: { id: orderId },
-    include: { items: true },
+    where: { id: orderId, ...(userId ? { userId } : {}) },
+    include: { items: true, address: true },
   });
 
 export const fetchOrdersByUser = async (userId: string) =>
   await db.order.findMany({
     where: { userId },
     include: { items: true, address: true },
+    orderBy: { createdAt: 'desc' },
   });

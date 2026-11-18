@@ -28,14 +28,12 @@ export default async function OrdersPage() {
 
   const orders = await fetchOrdersByUser(user.id);
 
-  console.log(orders);
-
   if (orders.length === 0) {
     return (
       <div className="max-w-lg mx-auto space-y-6">
         <SharedAccountHead title="تاریخچه سفارشات" />
         <Card className="p-12 text-center">
-          <BodyXs className="text-neutral-11">سودفتری برای نمایش نیست.</BodyXs>
+          <BodyXs className="text-neutral-11">هنوز سفارشی ثبت نکرده‌اید.</BodyXs>
         </Card>
       </div>
     );
