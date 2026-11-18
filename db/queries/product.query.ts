@@ -1,39 +1,14 @@
 'use server';
 
-import { Prisma, Size } from '@/generated/prisma/client';
-import db from '..';
 import { ProductFiltersType } from '@/features/products/types';
-import { StoreCartItemType } from '@/shared/types/store';
+import { Size } from '@/generated/prisma/client';
+import db from '..';
+import { productIncludeAllRelations } from '../includes';
 
-const includeAllRelations = {
-  images: true,
-  collections: true,
-  features: true,
-  attributes: {
-    include: {
-      attributeValue: true,
-    },
-  },
-  category: {
-    include: {
-      parent: true,
-    },
-  },
-  variants: {
-    include: {
-      color: true,
-    },
-  },
-  reviews: {
-    include: {
-      user: true,
-    },
-  },
-} satisfies Prisma.ProductInclude;
 
 export const fetchProducts = async () =>
   await db.product.findMany({
-    include: includeAllRelations,
+    include: productIncludeAllRelations,
     orderBy: {
       createdAt: 'asc',
     },
@@ -42,7 +17,7 @@ export const fetchProducts = async () =>
 export const fetchProductsByProductSlug = async (slug: string) =>
   await db.product.findMany({
     where: { slug },
-    include: includeAllRelations,
+    include: productIncludeAllRelations,
     orderBy: {
       createdAt: 'asc',
     },
@@ -51,7 +26,7 @@ export const fetchProductsByProductSlug = async (slug: string) =>
 export const fetchProductsByCategoryId = async (categoryId: string) =>
   await db.product.findMany({
     where: { categoryId },
-    include: includeAllRelations,
+    include: productIncludeAllRelations,
     orderBy: {
       createdAt: 'asc',
     },
@@ -59,7 +34,7 @@ export const fetchProductsByCategoryId = async (categoryId: string) =>
 
 
 export const fetchProductBySlug = async (slug: string) =>
-  await db.product.findFirst({ where: { slug }, include: includeAllRelations });
+  await db.product.findFirst({ where: { slug }, include: productIncludeAllRelations });
 
 export async function fetchFilteredProducts(filters: ProductFiltersType) {
   return await db.product.findMany({
@@ -148,6 +123,6 @@ export async function fetchFilteredProducts(filters: ProductFiltersType) {
         : {}),
     },
     orderBy: filters.sort,
-    include: includeAllRelations,
+    include: productIncludeAllRelations,
   });
 }

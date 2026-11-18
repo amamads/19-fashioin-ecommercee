@@ -5,7 +5,7 @@ import { fetchColors } from '@/db/queries/color.query';
 import { fetchFilteredProducts } from '@/db/queries/product.query';
 import FiltersSheet from '@/features/products/components/FilterSheet';
 import ProductsHeader from '@/features/products/components/ProductsHeader';
-import ProductsList from '@/features/products/components/ProductsList';
+import ProductsList from '@/shared/components/ProductList';
 import { getProductFilters } from '@/features/products/utils';
 
 interface PageProps {

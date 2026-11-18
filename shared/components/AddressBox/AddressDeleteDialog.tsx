@@ -32,10 +32,8 @@ export default function AddressDeleteDialog({
 
   return (
     <AlertDialog open={open} onOpenChange={setOpen}>
-      <AlertDialogTrigger>
-        <button className="hover:text-destructive text-neutral-9 duration-300">
-          <Trash className="size-4 text-inherit" />
-        </button>
+      <AlertDialogTrigger className="hover:text-destructive text-neutral-9 duration-300">
+        <Trash className="size-4" />
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>

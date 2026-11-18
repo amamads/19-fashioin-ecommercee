@@ -1,6 +1,9 @@
 'use client';
 
-import { createAddressAction, updateAddressAction } from '@/actions/address.action';
+import {
+  createAddressAction,
+  updateAddressAction,
+} from '@/actions/address.action';
 import cities from '@/shared/consts/cities.json';
 import provinces from '@/shared/consts/provinces.json';
 import {
@@ -36,16 +39,21 @@ export default function AddressForm({
     setError,
     formState: { errors },
     reset,
+    watch,
   } = useForm({
     resolver: zodResolver(addressSchema),
     defaultValues: addressFormDefaultData,
   });
+
+  // eslint-disable-next-line react-hooks/incompatible-library
+  const selectedProvince = watch('province');
 
   useEffect(() => {
     if (address && isEdit) {
       const province = provinces.find(
         ({ name }) => name === address.province,
       ) as AddressSchemaType['province'] | undefined;
+
       const city = cities.find(({ name }) => name === address.city) as
         | AddressSchemaType['city']
         | undefined;
@@ -170,7 +178,7 @@ export default function AddressForm({
             name="city"
             render={({ field, fieldState: { error } }) => (
               <Field>
-                <SelectCity {...field}  />
+                <SelectCity {...field} provinceId={selectedProvince.id} />
                 <FieldError errors={[error]} />
               </Field>
             )}

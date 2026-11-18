@@ -15,7 +15,7 @@ export default function AddressEditDialog({ address }: { address: Address }) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <button className="text-neutral-9 hover:text-primary transition-colors p-1">
+        <button className="text-neutral-9 hover:text-info transition-colors">
           <PenLine className="size-4" />
         </button>
       </DialogTrigger>
