@@ -11,9 +11,9 @@ export default function HomePage() {
     <>
       <Navbar />
       <LayoutContainer className="space-y-12 py-8 sm:space-y-16 lg:space-y-20 lg:py-12">
-        {/* <Hero />
+        <Hero />
         <Categories />
-        <DiscountProducts /> */}
+        <DiscountProducts />
         <WhyUsSection />
       </LayoutContainer>
       <Footer />
