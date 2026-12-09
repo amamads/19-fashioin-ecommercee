@@ -61,7 +61,7 @@ export const addressFormDefaultData = {
   postalCode: '4561527788',
   province: provinces[0],
   city: cities[0],
-  address: 'اراک ، خ مطهری ، ک ۱۰ متری دوم ، ک سحر ، پ ۱۲ ، طبقه ۴ واحد ۸',
+  address: 'خ مطهری ، ک ۱۰ متری دوم ، ک سحر ، پ ۱۲ ، طبقه ۴ واحد ۸',
   isDefault: false,
 };
 // export const addressFormDefaultData = {

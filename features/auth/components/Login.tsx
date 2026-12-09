@@ -1,6 +1,6 @@
 "use client";
 
-import { signIn, signUp } from "@/lib/auth-client";
+import { signIn } from "@/lib/auth-client";
 import FormTextInput from "@/shared/components/FormTextInput";
 import { Button } from "@/shared/components/ui/button";
 import { FieldError, FieldGroup } from "@/shared/components/ui/field";
@@ -23,8 +23,8 @@ export default function Login() {
   } = useForm<LoginSchemaType>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
-      email: "amir.1rpm@gmail.com",
-      password:'amir1385'
+      email: "",
+      password: "",
     },
   });
 

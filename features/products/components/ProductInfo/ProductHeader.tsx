@@ -16,16 +16,16 @@ export default function ProductHeader({
   category: ProductWithRelations['category'];
 }) {
   return (
-    <header className="space-y-1">
-      <div className="flex justify-between items-center">
-        <div>
+    <header className="space-y-2">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="space-y-1">
           <H4>{name}</H4>
-          <caption className='text-nowrap text-neutral-8'>
+          <p className="text-sm text-neutral-8">
             {category.parentId && <span>{category.parent?.name}{' - '}</span>}
             <span>{category.name}</span>
-          </caption>
+          </p>
         </div>
-        <div className="space-x-2">
+        <div className="flex gap-2">
           <Button variant="outline" size="icon">
             <Share />
           </Button>
@@ -34,7 +34,7 @@ export default function ProductHeader({
           </Button>
         </div>
       </div>
-      <div className="flex gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <ProductRating value={rating} />
         <Caption>({commentsCount} نظر)</Caption>
       </div>

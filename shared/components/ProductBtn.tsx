@@ -1,6 +1,7 @@
+'use client';
+
 import { Minus, PlusIcon, ShoppingCart, Trash } from 'lucide-react';
 import { Button } from './ui/button';
-import { useState } from 'react';
 import {
   useCartStore,
   selectAddToCart,

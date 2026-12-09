@@ -29,39 +29,44 @@ export default function PorchasedProduct() {
         } = product;
         return (
           <React.Fragment key={id}>
-            <div className="flex gap-2" key={id}>
-              <div className="relative w-22">
+            <div className="flex gap-3 sm:gap-4" key={id}>
+              <div className="relative h-28 w-20 shrink-0 overflow-hidden rounded-md bg-neutral-2 sm:h-32 sm:w-24">
                 <Image
                   src={image.url}
                   alt={image.alt ?? 'cart item'}
                   className="object-cover"
                   fill
+                  sizes="96px"
                 />
               </div>
-              <div className="space-y-3.75 flex-1">
-                <Caption className="font-semibold">{name}</Caption>
-                <div className="flex gap-4">
-                  <CaptionSm>سایز: {size}</CaptionSm>
-                  <CaptionSm className="flex gap-2">
-                    <span>رنگ:</span>
-                    <ColoredSquare hex={color.hex} />
-                  </CaptionSm>
+              <div className="flex min-w-0 flex-1 flex-col justify-between gap-3">
+                <div className="space-y-2">
+                  <Caption className="font-semibold">{name}</Caption>
+                  <div className="flex flex-wrap gap-x-4 gap-y-1">
+                    <CaptionSm>سایز: {size}</CaptionSm>
+                    <CaptionSm className="flex items-center gap-2">
+                      <span>رنگ:</span>
+                      <ColoredSquare hex={color.hex} />
+                    </CaptionSm>
+                  </div>
+                </div>
 
-                  <div className="flex justify-between w-full">
-                    <div>
-                      {comparePrice && (
-                        <div className="space-x-1">
-                          <CaptionSm>{comparePrice}</CaptionSm>
-                          <Badge>
-                            {DiscountCalculation(price, comparePrice)}%
-                          </Badge>
-                        </div>
-                      )}
-                      <Caption>
-                        <span>{price.toLocaleString('fa-IR')}</span>{' '}
-                        <span>تومان</span>
-                      </Caption>
-                    </div>
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                  <div className="space-y-1">
+                    {comparePrice && (
+                      <div className="flex items-center gap-1">
+                        <CaptionSm className="line-through">
+                          {comparePrice.toLocaleString('fa-IR')}
+                        </CaptionSm>
+                        <Badge>
+                          {DiscountCalculation(price, comparePrice)}%
+                        </Badge>
+                      </div>
+                    )}
+                    <Caption>
+                      <span>{price.toLocaleString('fa-IR')}</span>{' '}
+                      <span>تومان</span>
+                    </Caption>
                   </div>
                   <ProductBtn variantId={id} />
                 </div>

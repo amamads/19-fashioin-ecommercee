@@ -17,7 +17,7 @@ export default function VariantSelector({
 }) {
   return (
     <div className="space-y-1.5">
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
         {variants.map(({ size, id, color: { hex } }) => {
           const checked = selectedVariantId === id;
           return (
@@ -28,7 +28,7 @@ export default function VariantSelector({
               onClick={() => onChange(id)}
               key={id}
               className={cn(
-                'flex items-center gap-2 z-10',
+                'z-10 flex h-auto w-full items-center justify-center gap-2 px-2 py-2',
                 checked && 'border-3 bg-success-shade-1/10',
               )}
             >

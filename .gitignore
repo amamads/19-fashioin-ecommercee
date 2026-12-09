@@ -40,8 +40,12 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+<<<<<<< HEAD
 /generated/prisma
 
 dev.db
 *.db
 /generated/prisma
+=======
+/generated/prisma
+>>>>>>> ee4a79d099e22ee4bd5521a1debd6f7206a1b350

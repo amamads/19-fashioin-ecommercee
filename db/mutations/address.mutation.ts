@@ -1,8 +1,6 @@
 'use server';
 
-import {
-  AddressSchemaOutputType
-} from '@/shared/schemas/address.schema';
+import { AddressSchemaOutputType } from '@/shared/schemas/address.schema';
 import db from '..';
 
 export const createAddress = async ({
@@ -25,6 +23,34 @@ export const createAddress = async ({
       city,
       address,
       userId,
+      postalCode,
+      isDefault,
+    },
+  });
+
+export const deleteAddressById = async (id: string) =>
+  await db.address.delete({ where: { id } });
+
+export const updateAddress = async ({
+  id,
+  title,
+  fullName,
+  phone,
+  province,
+  city,
+  address,
+  postalCode,
+  isDefault,
+}: AddressSchemaOutputType & { id: string }) =>
+  await db.address.update({
+    where: { id },
+    data: {
+      title,
+      fullName,
+      phone,
+      province,
+      city,
+      address,
       postalCode,
       isDefault,
     },

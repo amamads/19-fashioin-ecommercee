@@ -12,8 +12,13 @@ import SortSheet from './SortSheet';
 export default function ProductsHeader({
   className,
   category,
-  filterSheet
-}: PropsWithClassName & { category: CategoryWithParent | null,filterSheet:ReactNode }) {
+  filterSheet,
+  productsCount,
+}: PropsWithClassName & {
+  category: CategoryWithParent | null;
+  filterSheet: ReactNode;
+  productsCount: number;
+}) {
   const router = useRouter();
   const hasCategory = !!category;
 
@@ -36,7 +41,7 @@ export default function ProductsHeader({
         </span>
       </H5>
       <div className="flex justify-between items-center">
-        <Caption>تعداد محصولات: ۵۶ کالا</Caption>
+        <Caption>تعداد محصولات: {productsCount} کالا</Caption>
         <div className="space-x-2">
           {filterSheet}
           <SortSheet />

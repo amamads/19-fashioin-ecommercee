@@ -1,12 +1,11 @@
-import db from '@/db';
 import { fetchAttributesWithValues } from '@/db/queries/attribute.query';
 import { fetchCategoryBySlugWithParent } from '@/db/queries/category.query';
 import { fetchColors } from '@/db/queries/color.query';
 import { fetchFilteredProducts } from '@/db/queries/product.query';
 import FiltersSheet from '@/features/products/components/FilterSheet';
 import ProductsHeader from '@/features/products/components/ProductsHeader';
-import ProductsList from '@/features/products/components/ProductsList';
 import { getProductFilters } from '@/features/products/utils';
+import ProductList from '@/shared/components/ProductList';
 
 interface PageProps {
   params: Promise<{ slug?: string[] }>;
@@ -28,19 +27,23 @@ export default async function ProductPage({ params, searchParams }: PageProps) {
   const filters = getProductFilters({
     categoryId: category?.id,
     resolvedSearchParams,
+    search:
+      typeof resolvedSearchParams.search === 'string'
+        ? resolvedSearchParams.search
+        : undefined,
+    take: typeof resolvedSearchParams.search === 'string' ? 40 : undefined,
   });
 
   const products = await fetchFilteredProducts(filters);
 
-  console.log(await db.cartItem.findMany());
-
   return (
     <div className="space-y-6 pt-3 pb-16">
       <ProductsHeader
+        productsCount={products.length}
         category={category}
         filterSheet={<FiltersSheet colors={colors} attributes={attributes} />}
       />
-      <ProductsList products={products} />
+      <ProductList products={products} />
     </div>
   );
 }

@@ -17,14 +17,15 @@ import {
   useCartStore,
 } from '@/shared/stores/cart.store';
 import AddressesList from './AddressesList';
-import CartPaymentDetails from './CartPaymentDetails';
-import CheckoutPagesFooter from './CeckoutPagesFooter';
+import CheckoutItemsDetails from './CheckoutItemsDetails';
+import CheckoutPagesFooter from './CheckoutPagesFooter';
 import DeliveryTime from './DeliveryTime';
 import OrderNote from './OrderNote';
 import RadioGroupWidhTitle from './RadioGroupWidhTitle';
 import SharedCheckoutHead from './SharedCheckoutHead';
 import Stepper from './Stepper';
 import paths from '@/shared/paths';
+import { FieldError } from '@/shared/components/ui/field';
 
 const orederMethodItems = [
   {
@@ -74,40 +75,55 @@ export default function CheckoutForm({ addresses }: { addresses: Address[] }) {
       return;
     }
 
-    // clearCart();
-    router.push(paths.checkout.payment);
+    clearCart();
+    router.push(paths.checkout.payment(String(result.order?.id)));
   };
 
   return (
     <FormProvider {...methods}>
       <form
-        onSubmit={methods.handleSubmit(onSubmit, (c) => console.log(c))}
-        className="space-y-8"
+        onSubmit={methods.handleSubmit(onSubmit)}
+        className="mx-auto w-full max-w-5xl space-y-6"
       >
         <SharedCheckoutHead title="تکمیل اطلاعات" />
         <Stepper step={2} />
-        <Controller
-          name="deliveryMethod"
-          control={methods.control}
-          render={({ field }) => (
-            <RadioGroupWidhTitle
-              title="روش تحویل سفارش"
-              values={orederMethodItems}
-              {...field}
+
+        <div className="grid gap-6 lg:grid-cols-[1fr_360px] lg:items-start">
+          <div className="space-y-6">
+            <Controller
+              name="deliveryMethod"
+              control={methods.control}
+              render={({ field }) => (
+                <RadioGroupWidhTitle
+                  title="روش تحویل سفارش"
+                  values={orederMethodItems}
+                  {...field}
+                />
+              )}
             />
-          )}
-        />
-        <Controller
-          name="addressId"
-          control={methods.control}
-          render={({ field }) => (
-            <AddressesList addresses={addresses} {...field} />
-          )}
-        />
-        <DeliveryTime />
-        <OrderNote />
-        <CartPaymentDetails />
-        <CheckoutPagesFooter btnLabel="تایید و ادامه" type="submit" />
+            <Controller
+              name="addressId"
+              control={methods.control}
+              render={({ field }) => (
+                <AddressesList addresses={addresses} {...field} />
+              )}
+            />
+            <DeliveryTime />
+            <OrderNote />
+          </div>
+
+          <div className="space-y-4 lg:sticky lg:top-24">
+            <CheckoutItemsDetails />
+            <CheckoutPagesFooter
+              btnLabel="ثبت سفارش"
+              type="submit"
+              btnDisabled={methods.formState.isSubmitting}
+            />
+            {methods.formState.errors.root && (
+              <FieldError errors={[methods.formState.errors.root]} />
+            )}
+          </div>
+        </div>
       </form>
     </FormProvider>
   );

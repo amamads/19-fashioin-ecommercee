@@ -1,11 +1,16 @@
-import { DisplayLg } from "@/shared/components/atoms/Typography";
+import { TermsContent } from '@/features/terms/components/terms-content';
+import { TermsIntro } from '@/features/terms/components/terms-intro';
+import type { Metadata } from 'next';
 
-export default function TersmPage() {
-    return (
-        <div>
-            <DisplayLg className="text-center">
-                درباره ما
-            </DisplayLg>
-        </div>
-    );
+export const metadata: Metadata = {
+  title: 'قوانین و مقررات | رگال',
+};
+
+export default function TermsPage() {
+  return (
+    <main>
+      <TermsIntro />
+      <TermsContent />
+    </main>
+  );
 }

@@ -1,6 +1,7 @@
 allowBuilds:
   '@prisma/engines': true
   better-sqlite3: true
+<<<<<<< HEAD
   esbuild: set this to true or false
   prisma: true
   sharp: set this to true or false
@@ -15,3 +16,9 @@ ignoredBuiltDependencies:
 
 onlyBuiltDependencies:
   - better-sqlite3
+=======
+  esbuild: false
+  prisma: true
+  sharp: false
+  unrs-resolver: false
+>>>>>>> ee4a79d099e22ee4bd5521a1debd6f7206a1b350

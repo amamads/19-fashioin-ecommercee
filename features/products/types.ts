@@ -10,4 +10,7 @@ export type ProductFiltersType = {
   minPrice?: number;
   maxPrice?: number;
   sort?: Prisma.ProductOrderByWithRelationInput;
+  search?: string;
+  take?: number;
+  discounted?: boolean;
 };

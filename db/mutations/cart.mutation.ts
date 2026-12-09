@@ -104,10 +104,12 @@ export const syncCartWithDb = async (
 
 export const deleteCartItems = async () => {
   const { user } = await getAuth();
+  if (!user?.id) return;
+
   await db.cartItem.deleteMany({
     where: {
       cart: {
-        userId: user?.id,
+        userId: user.id,
       },
     },
   });

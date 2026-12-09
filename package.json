@@ -9,8 +9,8 @@
     "lint": "eslint",
     "mig": "prisma migrate dev && prisma generate",
     "seed": "prisma db seed",
-    "delete-db": "prisma migrate reset",
-    "show-db": "prisma studio"
+    "db-delete": "prisma migrate reset",
+    "db-show": "prisma studio"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",

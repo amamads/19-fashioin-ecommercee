@@ -3,7 +3,7 @@ import LayoutContainer from '@/shared/components/LayoutContainer';
 import Navbar from '@/shared/components/Navbar';
 import getAuth from '@/shared/services/auth.service';
 import type { Metadata } from 'next';
-import CartInitializer from './_components/CartInitializer.tsx';
+import CartInitializer from './_components/CartInitializer';
 
 export const metadata: Metadata = {
   title: 'in checkout layout',

@@ -13,7 +13,7 @@ export default function DeliveryTime() {
   return (
     <div className="col-flex gap-4">
       <H5>انتخاب زمان ارسال</H5>
-      <div className="space-y-4">
+      <div className="grid gap-4 sm:grid-cols-2">
         <div className="relative">
           <label className="absolute right-4 -top-2.5 bg-background px-1 text-xs text-neutral-10">
             تاریخ تحویل

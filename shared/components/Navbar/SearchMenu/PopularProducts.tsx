@@ -1,22 +1,23 @@
-import { PropsWithClassName } from "@/shared/types";
-import { BodySm, BodyXs } from "../../atoms/Typography";
-import { Button } from "../../ui/button";
-import { cn } from "@/lib/utils";
-// import Product from "../../Product";
+import { cn } from '@/lib/utils';
+import { PropsWithClassName } from '@/shared/types';
+import { BodyXs } from '../../atoms/Typography';
+import ProductList from '@/shared/components/ProductList';
+import { ProductWithRelations } from '@/shared/types/db';
 
-export default function PopularProducts({ className }: PropsWithClassName) {
+export default function PopularProducts({
+  className,
+  products,
+  wishlistIds,
+}: PropsWithClassName & { products?: ProductWithRelations[]; wishlistIds?: string[] }) {
   return (
     <div className={cn(className)}>
-      <header className="flex justify-between items-center">
+      <header className="flex items-center justify-between">
         <BodyXs>محبوب ترین ها</BodyXs>
-        <Button className="px-0" size="sm" variant="ghost">
-          مشاهده همه
-        </Button>
       </header>
-      <div className="flex gap-3 overflow-x-auto no-scrollbar">
-        {/* {[1, 2, 3, 4].map((i) => (
-          <Product key={i} />
-        ))} */}
+      <div className="mt-3">
+        {products && products.length > 0 ? (
+          <ProductList products={products} layout="scroll" wishlistIds={wishlistIds} />
+        ) : null}
       </div>
     </div>
   );

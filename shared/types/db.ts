@@ -74,17 +74,16 @@ export type CartItemWithVariant = Prisma.CartItemGetPayload<{
     };
   };
 }>;
-export type ProductsVariantDetails =
-  Prisma.ProductVariantGetPayload<{
-    include: {
-      color: true;
-      product: {
-        include: {
-          images: true;
-        };
+export type ProductsVariantDetails = Prisma.ProductVariantGetPayload<{
+  include: {
+    color: true;
+    product: {
+      include: {
+        images: true;
       };
     };
-  }>;
+  };
+}>;
 
 // *______ other ______*
 export type CartItemParams = {
@@ -96,3 +95,9 @@ export type CartItemParams = {
 export type CartItemWithVariantDetails = ProductsVariantDetails & {
   quantity: number;
 };
+
+export type OrderWithItems = Prisma.OrderGetPayload<{
+  include: {
+    items: true;
+  };
+}>;

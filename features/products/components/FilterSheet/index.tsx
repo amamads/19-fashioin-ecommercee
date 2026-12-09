@@ -32,11 +32,11 @@ export default async function FiltersSheet({
       <SheetContent
         side="bottom"
         showCloseButton={false}
-        className="max-h-screen min-h-screen px-default gap-0 pb-6 overflow-y-auto"
+        className="max-h-screen gap-0 overflow-y-auto px-default pb-6 sm:mx-auto sm:max-w-2xl sm:rounded-t-2xl"
       >
-        <header className="flex gap-2 items-center py-4">
+        <header className="flex items-center gap-2 py-4">
           <SheetClose>
-            <XIcon className="text-neutral-11 size-5" />
+            <XIcon className="size-5 text-neutral-11" />
           </SheetClose>
           <BodySm>فیلتر ها</BodySm>
         </header>
