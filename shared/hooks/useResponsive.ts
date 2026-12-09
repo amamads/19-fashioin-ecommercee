@@ -1,14 +1,21 @@
-import { useState } from 'react';
+'use client';
+
+import { useEffect, useState } from 'react';
 
 export default function useResponsive() {
-  const [width, setWidth] = useState(window.innerWidth);
+  const [width, setWidth] = useState(0);
 
-  window.addEventListener('resize', () => setWidth(window.innerWidth));
+  useEffect(() => {
+    const update = () => setWidth(window.innerWidth);
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
 
   return {
     width,
-    xs: width < 640,
-    sm: width > 640,
-    lg: width > 1024,
+    xs: width > 0 && width < 640,
+    sm: width >= 640,
+    lg: width >= 1024,
   };
 }
