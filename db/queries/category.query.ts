@@ -1,6 +1,5 @@
 'use server';
 
-import { Prisma } from '@/generated/prisma/client';
 import db from '..';
 
 export const fetchCategoriesWithSubs = async () =>
@@ -24,5 +23,10 @@ export const fetchCategoryBySlugWithParent = async (slug: string) =>
     include: { parent: true },
   });
 
-export const fetchParentCategories = async () =>
-  await db.category.findMany({ where: { parentId: null } });
+export const fetchParentCategoriesWithBadges = async () =>
+  await db.category.findMany({
+    where: { parentId: null },
+    include: { badges: true },
+    orderBy:{order:'asc'},
+    take:8,
+  });

@@ -12,7 +12,7 @@ export default function SharedAccountHead({
   const router = useRouter();
 
   return (
-    <div className="grid grid-cols-3 items-center">
+    <div className="grid grid-cols-[2.5rem_1fr_2.5rem] items-center gap-2">
       <Button
         onClick={() => router.back()}
         variant="ghost"
@@ -22,7 +22,7 @@ export default function SharedAccountHead({
         <ArrowRight className="size-6" />
       </Button>
 
-      <H3 className="text-nowrap justify-self-center">{title}</H3>
+      <H3 className="text-center text-lg sm:text-xl">{title}</H3>
 
       <div className="justify-self-end">{children}</div>
     </div>

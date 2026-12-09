@@ -65,4 +65,9 @@ export const getProductFilters = ({
       : undefined,
   search,
   take,
+  discounted:
+    typeof resolvedSearchParams.discounted === 'string'
+      ? resolvedSearchParams.discounted === '1' ||
+        resolvedSearchParams.discounted === 'true'
+      : undefined,
 });

@@ -12,6 +12,7 @@ import PopularProducts from './PopularProducts';
 import PopularSearches from './PopularSearches';
 import LabeledInput from '../../atoms/LabeledInput';
 import ProductList from '@/shared/components/ProductList';
+import { fetchWishlistProductIds } from '@/actions/wishlist.action';
 import {
   fetchPopularProducts,
   searchProducts,
@@ -26,7 +27,12 @@ function SearchMenuContent() {
   const [loading, setLoading] = useState(false);
   const [popular, setPopular] = useState<ProductWithRelations[]>([]);
   const [popularTerms, setPopularTerms] = useState<string[]>([]);
+  const [wishlistIds, setWishlistIds] = useState<string[]>([]);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    fetchWishlistProductIds().then(setWishlistIds).catch(() => {});
+  }, []);
 
   useEffect(() => {
     if (popular.length === 0) {
@@ -110,6 +116,7 @@ function SearchMenuContent() {
                 shown: results.length,
                 total,
               }}
+              wishlistIds={wishlistIds}
             />
           )}
         </div>
@@ -123,7 +130,7 @@ function SearchMenuContent() {
           {popularTerms.length > 0 && popular.length > 0 && (
             <Separator className="mt-7.5" />
           )}
-          <PopularProducts className="py-6" products={popular} />
+          <PopularProducts className="py-6" products={popular} wishlistIds={wishlistIds} />
           {!hasDefaultContent && null}
         </>
       )}

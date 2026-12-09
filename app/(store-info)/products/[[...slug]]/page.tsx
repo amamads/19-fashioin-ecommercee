@@ -2,12 +2,10 @@ import { fetchAttributesWithValues } from '@/db/queries/attribute.query';
 import { fetchCategoryBySlugWithParent } from '@/db/queries/category.query';
 import { fetchColors } from '@/db/queries/color.query';
 import { fetchFilteredProducts } from '@/db/queries/product.query';
-import { fetchWishlistItemsByUserId } from '@/db/queries/wishlist.query';
 import FiltersSheet from '@/features/products/components/FilterSheet';
 import ProductsHeader from '@/features/products/components/ProductsHeader';
-import ProductList from '@/shared/components/ProductList';
-import getAuth from '@/shared/services/auth.service';
 import { getProductFilters } from '@/features/products/utils';
+import ProductList from '@/shared/components/ProductList';
 
 interface PageProps {
   params: Promise<{ slug?: string[] }>;
@@ -36,14 +34,7 @@ export default async function ProductPage({ params, searchParams }: PageProps) {
     take: typeof resolvedSearchParams.search === 'string' ? 40 : undefined,
   });
 
-  const [products, auth] = await Promise.all([
-    fetchFilteredProducts(filters),
-    getAuth(),
-  ]);
-
-  const wishlistIds = auth.user
-    ? (await fetchWishlistItemsByUserId(auth.user.id)).map((i) => i.productId)
-    : undefined;
+  const products = await fetchFilteredProducts(filters);
 
   return (
     <div className="space-y-6 pt-3 pb-16">
@@ -52,7 +43,7 @@ export default async function ProductPage({ params, searchParams }: PageProps) {
         category={category}
         filterSheet={<FiltersSheet colors={colors} attributes={attributes} />}
       />
-      <ProductList products={products} wishlistIds={wishlistIds} />
+      <ProductList products={products} />
     </div>
   );
 }

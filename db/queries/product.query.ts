@@ -62,11 +62,19 @@ export const fetchProductBySlug = async (slug: string) =>
 
 export const fetchPopularProducts = async (take = 8) =>
   await db.product.findMany({
-    where: { isPublished: true },
-    orderBy: [
-      { reviews: { _count: 'desc' } },
-      { createdAt: 'desc' },
-    ],
+    orderBy: [{ reviews: { _count: 'desc' } }, { createdAt: 'desc' }],
+    take,
+    include: productIncludeAllRelations,
+  });
+
+export const fetchDiscountProducts = async (take = 8) =>
+  await db.product.findMany({
+    where: {
+      comparePrice: { not: null },
+    },
+    orderBy: {
+      createdAt: 'desc',
+    },
     take,
     include: productIncludeAllRelations,
   });
@@ -88,6 +96,13 @@ export async function fetchFilteredProducts(filters: ProductFiltersType) {
           { category: { parentId: filters.categoryId } },
         ],
       }),
+
+      // *______ discounted ______*
+      ...(filters.discounted
+        ? {
+            comparePrice: { not: null },
+          }
+        : {}),
 
       // *______ price ______*
       ...(filters.minPrice || filters.maxPrice

@@ -1,6 +1,6 @@
-import { cn } from "@/lib/utils";
-import { PropsWithClassName, PropsWithOpen } from "@/shared/types";
-import { PropsWithChildren } from "react";
+import { cn } from '@/lib/utils';
+import { PropsWithClassName, PropsWithOpen } from '@/shared/types';
+import { PropsWithChildren } from 'react';
 export default function CollapsibleMenu({
   children,
   className,
@@ -10,8 +10,10 @@ export default function CollapsibleMenu({
     <menu
       className={cn(
         className,
-        "w-full px-default py-6 absolute top-full bg-background z-10",
-        open ? "max-h-8000 transition-show" : "max-h-0 transition-hide",
+        'absolute right-1/2 translate-x-1/2 top-full z-10 w-full overflow-hidden border-b bg-background px-default shadow-sm',
+        open
+          ? 'max-h-[85vh] overflow-y-auto py-6 transition-all duration-300'
+          : 'max-h-0 border-b-0 py-0 transition-all duration-300',
       )}
     >
       {children}

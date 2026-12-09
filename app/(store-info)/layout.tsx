@@ -19,7 +19,7 @@ export default function RootLayout({
     <div>
       <Navbar />
       {/* <StoreBreadcrumb /> */}
-      <LayoutContainer className="mt-5">
+      <LayoutContainer className="mt-5 sm:mt-6 lg:mt-8">
         {children}
       </LayoutContainer>
       <Footer />

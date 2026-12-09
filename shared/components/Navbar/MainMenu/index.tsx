@@ -17,22 +17,32 @@ import { Separator } from '../../ui/separator';
 import CollapsibleMenu from '../CollapsibleMenu';
 import CategoryMenu from './CategoryMenu';
 
-const items = [
+type MenuItem = {
+  title: string;
+  href: string;
+  type: 'link' | 'categories';
+};
+
+const items: MenuItem[] = [
   {
     title: 'صفحه اصلی',
     href: paths.home,
+    type: 'link',
   },
   {
-    title: 'دسته بندی ها',
+    title: 'دسته‌بندی‌ها',
     href: paths.store.products,
+    type: 'categories',
   },
   {
-    title: 'تخفیف دار ها',
-    href: paths.store.products,
+    title: 'تخفیف‌دارها',
+    href: `${paths.store.products}?discounted=1`,
+    type: 'link',
   },
   {
     title: 'درباره ما',
     href: paths.info.about,
+    type: 'link',
   },
 ];
 
@@ -45,9 +55,12 @@ export default function MainMenu() {
   );
   const router = useRouter();
 
-  function btnOnClick(href: string) {
-    if (href === paths.store.products) return toggleCategoriesMenuOpen(true);
-    router.push(href);
+  function btnOnClick(item: MenuItem) {
+    if (item.type === 'categories') {
+      toggleCategoriesMenuOpen(true);
+      return;
+    }
+    router.push(item.href);
     closeMenus();
   }
 
@@ -61,14 +74,14 @@ export default function MainMenu() {
         <CategoryMenu />
       ) : (
         <div className="col-flex">
-          {items.map(({ title, href }, i) => (
-            <React.Fragment key={i}>
+          {items.map((item) => (
+            <React.Fragment key={item.title}>
               <Button
                 className="w-full flex justify-between py-4"
                 variant="ghost"
-                onClick={() => btnOnClick(href)}
+                onClick={() => btnOnClick(item)}
               >
-                <BodyXs className="text-neutral-13">{title}</BodyXs>
+                <BodyXs className="text-neutral-13">{item.title}</BodyXs>
                 <ChevronLeft className="size-5 text-neutral-10" />
               </Button>
               <Separator className="last:hidden " />

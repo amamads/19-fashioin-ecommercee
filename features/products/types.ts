@@ -12,4 +12,5 @@ export type ProductFiltersType = {
   sort?: Prisma.ProductOrderByWithRelationInput;
   search?: string;
   take?: number;
+  discounted?: boolean;
 };

@@ -32,15 +32,16 @@ export default function ProductGallery({ images:_images }: { images: ProductImag
   )
 
   return (
-    <div className="flex flex-col gap-3 w-full max-w-lg mx-auto">
-      <div ref={sliderRef} className="keen-slider rounded-2xl overflow-hidden shadow-xl">
+    <div className="flex w-full flex-col gap-3 lg:sticky lg:top-24">
+      <div ref={sliderRef} className="keen-slider overflow-hidden rounded-2xl shadow-xl">
         {images.map(({alt,url,id}) => (
-          <div key={id} className="keen-slider__slide relative w-full h-90 aspect-video">
+          <div key={id} className="keen-slider__slide relative aspect-[4/5] w-full sm:aspect-square lg:aspect-[4/5]">
             <Image
               src={url}
               alt={alt ?? ''}
               fill
               className="object-cover"
+              sizes="(max-width: 1024px) 100vw, 50vw"
             />
           </div>
         ))}
@@ -51,7 +52,7 @@ export default function ProductGallery({ images:_images }: { images: ProductImag
           <div
             key={id}
             className={cn(
-              "keen-slider__slide h-20 relative overflow-hidden rounded-md cursor-pointer transition-all duration-300 border-2 border-transparent scale-100",
+              "keen-slider__slide relative h-16 overflow-hidden rounded-md cursor-pointer border-2 border-transparent transition-all duration-300 sm:h-20",
               currentSlide === i ? "opacity-100 scale-95" : "opacity-50 hover:opacity-75"
             )}
           >
@@ -60,6 +61,7 @@ export default function ProductGallery({ images:_images }: { images: ProductImag
               alt={alt ?? ''}
               fill
               className="object-cover pointer-events-none"
+              sizes="80px"
             />
           </div>
         ))}

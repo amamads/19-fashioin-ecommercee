@@ -7,7 +7,8 @@ import { ProductWithRelations } from '@/shared/types/db';
 export default function PopularProducts({
   className,
   products,
-}: PropsWithClassName & { products?: ProductWithRelations[] }) {
+  wishlistIds,
+}: PropsWithClassName & { products?: ProductWithRelations[]; wishlistIds?: string[] }) {
   return (
     <div className={cn(className)}>
       <header className="flex items-center justify-between">
@@ -15,7 +16,7 @@ export default function PopularProducts({
       </header>
       <div className="mt-3">
         {products && products.length > 0 ? (
-          <ProductList products={products} layout="scroll" />
+          <ProductList products={products} layout="scroll" wishlistIds={wishlistIds} />
         ) : null}
       </div>
     </div>

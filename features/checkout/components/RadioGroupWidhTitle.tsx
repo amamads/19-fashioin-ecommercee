@@ -32,7 +32,7 @@ export default function RadioGroupWidhTitle({
     <div className="space-y-4">
       <H5>{title}</H5>
       <RadioGroup
-        className="border rounded-md flex gap-6 p-4"
+        className="flex flex-col gap-4 rounded-md border p-4 sm:flex-row sm:flex-wrap sm:gap-6"
         value={currentValue}
         onValueChange={handleChange}
       >

@@ -69,31 +69,78 @@ export const categories = [
   })),
 }));
 
+
 export default async function seedCategories() {
   for (const { name, slug, subCategories, badges, order } of categories) {
     const parentCategory = await db.category.upsert({
       where: { slug },
-      update: {},
+
+      update: {
+        order,
+        badges: {
+          deleteMany: {},
+          create: badges.map((badge) => ({
+            name: badge,
+          })),
+        },
+      },
+
       create: {
         name,
         slug,
-        // badges,
         order,
+        badges: {
+          create: badges.map((badge) => ({
+            name: badge,
+          })),
+        },
       },
     });
 
-    if (subCategories && subCategories.length) {
-      for (const sub of subCategories) {
-        await db.category.upsert({
-          where: { slug: sub.slug },
-          update: {},
-          create: {
-            name: sub.name,
-            slug: sub.slug,
-            parentId: parentCategory.id,
-          },
-        });
-      }
+    for (const sub of subCategories) {
+      await db.category.upsert({
+        where: { slug: sub.slug },
+        update: {},
+        create: {
+          name: sub.name,
+          slug: sub.slug,
+          parentId: parentCategory.id,
+        },
+      });
     }
   }
 }
+
+// export default async function seedCategories() {
+//   for (const { name, slug, subCategories, badges, order } of categories) {
+//     const parentCategory = await db.category.upsert({
+//       where: { slug },
+//       update: {},
+//       create: {
+//         name,
+//         slug,
+//         badges:{
+//           create:{
+//             name:
+//           }
+//         },
+//         // badges,
+//         order,
+//       },
+//     });
+
+//     if (subCategories && subCategories.length) {
+//       for (const sub of subCategories) {
+//         await db.category.upsert({
+//           where: { slug: sub.slug },
+//           update: {},
+//           create: {
+//             name: sub.name,
+//             slug: sub.slug,
+//             parentId: parentCategory.id,
+//           },
+//         });
+//       }
+//     }
+//   }
+// }

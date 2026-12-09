@@ -29,3 +29,11 @@ export const fetchWishlistItemsByUserId = async (userId: string) =>
     ['user-wishlist', userId],
     { tags: [cacheTags.wishList] },
   )();
+
+export const fetchWishListProductsIdsByUserId = async (userId: string) =>
+  (
+    await db.wishlist.findMany({
+      where: { userId },
+      select: { productId: true },
+    })
+  ).map((i) => i.productId);

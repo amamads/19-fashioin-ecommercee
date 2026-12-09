@@ -24,35 +24,38 @@ export default function Product({
 
   const mainImage = images.find((img) => img.order === 1);
   return (
-    <div className={cn(className, 'space-y-2.5 text-right')}>
-      <div className="relative w-42 min-h-60">
+    <div className={cn(className, 'w-full space-y-2.5 text-right')}>
+      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-md bg-neutral-2">
         <Image
           src={mainImage?.url || '/images/placeholder.png'}
           alt={mainImage?.alt || 'تصویر محصول'}
-          className="min-w-41.75 object-cover"
+          className="object-cover"
           fill
+          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
         />
         <WishListBtn productId={id} isInWishList={isInWishList} />
       </div>
-      <Link href={paths.store.productShow(slug)} className="space-y-2.5">
-        <BodySm>{name}</BodySm>
-        <div className="flex gap-1">
+      <Link href={paths.store.productShow(slug)} className="block space-y-2.5">
+        <BodySm className="line-clamp-2">{name}</BodySm>
+        <div className="flex flex-wrap gap-1">
           {variants.map(({ color: { hex } }, i) => (
             <ColoredSquare key={i} hex={hex} />
           ))}
         </div>
-        <div className="flex gap-1">
+        <div className="flex flex-wrap gap-1">
           {category.parent && (
             <Badge variant="outline">{category.parent.name}</Badge>
           )}
           <Badge variant="outline">{category.name}</Badge>
         </div>
-        <div className="flex gap-2 items-center">
-          <CaptionSm className="text-neutral-8 line-through">
-            {comparePrice}
-          </CaptionSm>
+        <div className="flex flex-wrap items-center gap-2">
+          {comparePrice ? (
+            <CaptionSm className="text-neutral-8 line-through">
+              {comparePrice.toLocaleString('fa-IR')}
+            </CaptionSm>
+          ) : null}
           <BodySm>
-            <span>{price.toLocaleString('fa-IR')}</span>
+            <span>{price.toLocaleString('fa-IR')}</span>{' '}
             <span>تومان</span>
           </BodySm>
         </div>

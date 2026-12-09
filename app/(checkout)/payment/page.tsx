@@ -26,14 +26,18 @@ export default async function PaymentPage({
   if (!order) return <H1>این صفحه وجود ندارد</H1>;
 
   return (
-    <div className="space-y-4">
+    <div className="mx-auto w-full max-w-5xl space-y-6">
       <SharedCheckoutHead title="پرداخت" />
       <Stepper step={3} />
       {/* <GiftCard /> */}
       {/* <RadioGroupWidhTitle name='a' title="روش پرداخت" values={radioGroupValues} /> */}
 
-      <CartPaymentDetails order={order} />
-      <CheckoutPagesFooter btnLabel="پرداخت" />
+      <div className="grid gap-6 lg:grid-cols-[1fr_360px] lg:items-start">
+        <CartPaymentDetails order={order} />
+        <div className="lg:sticky lg:top-24">
+          <CheckoutPagesFooter btnLabel="پرداخت" />
+        </div>
+      </div>
     </div>
   );
 }

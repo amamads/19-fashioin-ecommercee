@@ -14,7 +14,7 @@ export default async function ProductDetailsPage({
   if (!product) return notFound();
 
   return (
-    <div className="space-y-4 pb-9">
+    <div className="grid gap-6 pb-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start lg:gap-10">
       <ProductGallery images={product.images} />
       <ProductInfo product={product} />
     </div>

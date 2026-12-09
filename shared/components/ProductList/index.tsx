@@ -1,10 +1,12 @@
 'use client';
 
+import { fetchWishlistProductIds } from '@/actions/wishlist.action';
 import { cn } from '@/lib/utils';
 import Product from '@/shared/components/Product';
 import { PropsWithClassName } from '@/shared/types';
 import { ProductWithRelations } from '@/shared/types/db';
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
 
 type SearchHeader = {
   shown: number;
@@ -12,31 +14,54 @@ type SearchHeader = {
   viewAllHref?: string;
 };
 
+export type ProductListType = PropsWithClassName & {
+  products: ProductWithRelations[] | undefined;
+  layout?: 'grid' | 'scroll';
+  searchHeader?: SearchHeader;
+  wishlistIds?: Set<string> | string[];
+};
+
+let wishlistIdsPromise: Promise<string[]> | null = null;
+
+function loadWishlistIds() {
+  if (!wishlistIdsPromise) {
+    wishlistIdsPromise = fetchWishlistProductIds().catch(() => []);
+  }
+  return wishlistIdsPromise;
+}
+
 export default function ProductList({
   className,
   products,
-  wishlistIds,
   layout = 'grid',
   searchHeader,
-}: PropsWithClassName & {
-  products: ProductWithRelations[] | undefined;
-  wishlistIds?: Set<string> | string[];
-  layout?: 'grid' | 'scroll';
-  searchHeader?: SearchHeader;
-}) {
+  wishlistIds,
+}: ProductListType) {
+  const [fetchedWishlistIds, setFetchedWishlistIds] = useState<string[]>();
+
+  useEffect(() => {
+    if (wishlistIds !== undefined) return;
+
+    let active = true;
+    loadWishlistIds().then((ids) => {
+      if (active) setFetchedWishlistIds(ids);
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [wishlistIds]);
+
+  const source = wishlistIds ?? fetchedWishlistIds;
   const resolvedWishlistIds =
-    wishlistIds instanceof Set
-      ? wishlistIds
-      : wishlistIds
-        ? new Set(wishlistIds)
-        : undefined;
+    source instanceof Set ? source : source ? new Set(source) : undefined;
 
   const list = products ?? [];
 
   return (
     <div className={cn('space-y-3', className)}>
       {searchHeader && (
-        <div className="flex w-80 max-w-full items-center justify-between">
+        <div className="flex w-full items-center justify-between gap-3">
           {searchHeader.viewAllHref ? (
             <Link
               href={searchHeader.viewAllHref}
@@ -57,7 +82,7 @@ export default function ProductList({
       <div
         className={cn(
           layout === 'grid'
-            ? 'grid grid-cols-2 gap-x-4 gap-y-6'
+            ? 'grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-4'
             : 'flex gap-3 overflow-x-auto pb-1 no-scrollbar',
         )}
       >
@@ -66,7 +91,9 @@ export default function ProductList({
             key={product.id}
             product={product}
             isInWishList={resolvedWishlistIds?.has(product.id)}
-            className={cn(layout === 'scroll' && 'w-40 shrink-0')}
+            className={cn(
+              layout === 'scroll' && 'w-40 shrink-0 sm:w-44 lg:w-48',
+            )}
           />
         ))}
       </div>

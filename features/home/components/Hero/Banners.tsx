@@ -28,11 +28,16 @@ export default function Banners({ className }: PropsWithClassName) {
   const banners = _banners.sort((a, b) => a.order - b.order);
 
   return (
-    <div className={cn(className, "flex gap-3 overflow-x-auto no-scrollbar")}>
+    <div
+      className={cn(
+        'flex gap-3 overflow-x-auto no-scrollbar pb-1 sm:grid sm:grid-cols-2 sm:overflow-visible',
+        className,
+      )}
+    >
       {banners.map(({ title, imageUrl }) => (
         <div
           key={title}
-          className="size-37.5 shrink-0  relative rounded-md overflow-hidden"
+          className="relative aspect-square w-36 shrink-0 overflow-hidden rounded-md sm:w-full"
         >
           <Image alt={title} src={imageUrl} className="object-cover" fill />
         </div>

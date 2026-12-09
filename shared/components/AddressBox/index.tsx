@@ -15,25 +15,25 @@ export default function AddressBox({
 }) {
   const { fullName, address: addressPath, phone, id, province, city } = address;
   return (
-    <Card className={cn(isSelected && 'ring-primary!', 'text-neutral-11 p-6')}>
-      <div className="flex justify-between gap-2">
+    <Card className={cn(isSelected && 'ring-primary!', 'p-4 text-neutral-11 sm:p-6')}>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <CaptionSm className="text-inherit! flex gap-1 text-justify">
-          <MapPin className="size-4 text-neutral-9" />
+          <MapPin className="mt-0.5 size-4 shrink-0 text-neutral-9" />
           <span>
             {province} ، {city} ، {addressPath}
           </span>
         </CaptionSm>
-        <div className="flex gap-4 items-center">
+        <div className="flex items-center gap-4 self-end sm:self-auto">
           <AddressDeleteDialog addressId={id} />
           <AddressEditDialog address={address} />
         </div>
       </div>
-      <div className="flex items-center">
+      <div className="flex flex-wrap items-center gap-x-1 gap-y-2">
         <CaptionSm className="text-inherit! flex gap-1">
           <User className="size-4 text-neutral-9" />
           <span>{fullName}</span>
         </CaptionSm>
-        <Dot className="text-neutral-7" />
+        <Dot className="hidden text-neutral-7 sm:block" />
         <CaptionSm className="text-inherit! flex gap-1">
           <Phone className="size-4 text-neutral-9" />
           <span>{phone}</span>

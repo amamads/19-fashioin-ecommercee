@@ -12,16 +12,15 @@ export default async function Favorites() {
 
   const wishListItems = await fetchWishlistItemsByUserId(user.id);
   const wishListProducts = wishListItems.map((i) => i.product);
-  const wishListIds = wishListItems.map((i) => i.productId);
 
   return (
     <div className="space-y-6">
       <SharedAccountHead title="لیست علاقه مندی ها" />
       {wishListProducts.length > 0 ? (
-        <ProductList products={wishListProducts} wishlistIds={wishListIds} />
+        <ProductList products={wishListProducts} />
       ) : (
         <H1>علاقه مندی ای وجود ندارد</H1>
-      )}
+      )}  
     </div>
   );
 }
