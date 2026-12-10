@@ -4,7 +4,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
 }
 
 enum Size {
@@ -101,6 +101,7 @@ model Verification {
   @@index([identifier])
   @@map("verification")
 }
+
 model Category {
   id       String  @id @default(cuid())
   name     String
@@ -410,8 +411,8 @@ model OrderItem {
   variantId String
   variant   ProductVariant @relation(fields: [variantId], references: [id])
 
-  quantity     Int
-  price        Int
+  quantity Int
+  price    Int
 
   createdAt DateTime @default(now())
 
@@ -419,4 +420,3 @@ model OrderItem {
   @@index([variantId])
   @@map("order_item")
 }
-  
